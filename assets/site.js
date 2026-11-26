@@ -1,5 +1,34 @@
 // Small enhancements: contents highlighting, "On this day", search page.
 (function () {
+  // Editor tools switch (remembered per browser)
+  var root = document.documentElement;
+  var toggle = document.getElementById('admin-toggle');
+  var state = document.getElementById('admin-state');
+  var paint = function () {
+    var on = root.classList.contains('admin');
+    if (state) state.innerHTML = 'Editor tools are <b>' + (on ? 'on' : 'off') + '</b> on this device.';
+    if (toggle) toggle.textContent = on ? 'Turn editor tools off' : 'Turn editor tools on';
+  };
+  if (toggle) {
+    paint();
+    toggle.addEventListener('click', function () {
+      var on = !root.classList.contains('admin');
+      root.classList.toggle('admin', on);
+      try { on ? localStorage.setItem('eb-admin', '1') : localStorage.removeItem('eb-admin'); } catch (e) {}
+      paint();
+    });
+  }
+
+  // Copy-prompt buttons
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('button.copy');
+    if (!b) return;
+    var text = b.getAttribute('data-copy');
+    var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy prompt'; }, 1600); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () { window.prompt('Copy the prompt:', text); });
+    else window.prompt('Copy the prompt:', text);
+  });
+
   // On narrow screens, tuck the contents box under the article heading, closed.
   var toc = document.querySelector('.toc');
   if (toc && window.matchMedia('(max-width: 900px)').matches) {

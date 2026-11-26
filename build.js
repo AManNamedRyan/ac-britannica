@@ -84,13 +84,29 @@ const wikilinks = (src, from) => src.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g
 
 const listJoin = (items) => items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
 
-function imageHtml(file, caption, cls = 'thumb right', from) {
+const REPO = 'AManNamedRyan/ac-britannica';
+const uploadUrl = `https://github.com/${REPO}/upload/main/content/images`;
+const editUrl = (file) => `https://github.com/${REPO}/edit/main/content/articles/${encodeURIComponent(path.basename(file))}`;
+const imageRequests = []; // every image an article asks for, found or not
+
+// opts: { prompt, aspect } — a missing image with a prompt becomes an admin-side image request
+function imageHtml(file, caption, cls = 'thumb right', from, opts = {}) {
   const exists = file && fs.existsSync(path.join(CONTENT, 'images', file));
-  const img = exists
-    ? `<img src="${BASE}images/${encodeURI(file)}" alt="${esc(caption || '')}" loading="lazy">`
-    : `<div class="img-missing"><span>Image to be added</span>${file ? `<small>${esc(file)}</small>` : ''}</div>`;
+  if (from && file && !imageRequests.some((r) => r.file === file && r.from === from)) {
+    imageRequests.push({ file, caption, from, exists, prompt: opts.prompt || '', aspect: opts.aspect || '', note: opts.note || '' });
+  }
+  let img;
+  if (exists) img = `<img src="${BASE}images/${encodeURI(file)}" alt="${esc(caption || '')}" loading="lazy">`;
+  else {
+    const req = `<div class="admin-only img-request"><b>Save as</b> <code>${esc(file || '')}</code>${opts.aspect ? ` <span class="aspect">${esc(opts.aspect)}</span>` : ''}
+      ${opts.prompt ? `<p class="prompt">${esc(opts.prompt)}</p><button type="button" class="copy" data-copy="${esc(opts.prompt)}">Copy prompt</button>` : `<p class="prompt muted">${esc(opts.note || 'No prompt: use your own artwork.')}</p>`}
+      <a href="${uploadUrl}" target="_blank" rel="noopener">Upload</a></div>`;
+    img = `<div class="img-missing"><span>Image to be added</span>${req}</div>`;
+  }
   return `<figure class="${cls}">${img}${caption ? `<figcaption>${inline(caption, from)}</figcaption>` : ''}</figure>`;
 }
+// named template args: file=..|caption=..
+const named = (args) => Object.fromEntries(args.map((a) => { const m = a.match(/^([a-z]+)\s*=\s*([\s\S]*)$/i); return m ? [m[1].toLowerCase(), m[2].trim()] : [null, a]; }).filter(([k]) => k));
 
 // split template arguments on | but not inside [[link|label]]
 function splitArgs(inner) {
@@ -119,6 +135,10 @@ function templates(src, from) {
       case 'hatnote': return block(`<div class="hatnote">${inline(args.join('|'), from)}</div>`);
       case 'drafting': return block(`<div class="notice drafting"><strong>This section is being written.</strong> ${args[0] ? inline(args[0], from) : 'It will cover the subjects listed in its headings.'}</div>`);
       case 'image': return block(imageHtml(args[0], args[1], `thumb ${args[2] || 'right'}`, from));
+      case 'image request': {
+        const o = named(args);
+        return block(imageHtml(o.file, o.caption, `thumb ${o.side || 'right'}`, from, { prompt: o.prompt, aspect: o.aspect, note: o.note }));
+      }
       case 'quote': return block(`<blockquote class="cquote"><p>${inline(args[0], from)}</p>${args[1] ? `<cite>${inline(args[1], from)}</cite>` : ''}</blockquote>`);
       case 'reflist': return block('<div data-reflist></div>');
       case 'clear': return block('<div class="clear"></div>');
@@ -137,14 +157,14 @@ function infobox(box, from) {
   if (box.title) rows.push(`<tr><th colspan="2" class="ib-title">${inline(box.title, from)}</th></tr>`);
   if (box.subtitle) rows.push(`<tr><td colspan="2" class="ib-subtitle">${inline(box.subtitle, from)}</td></tr>`);
   if (box.images) {
-    const imgs = box.images.map((i) => imageHtml(i.file, i.caption, 'ib-img', from)).join('');
+    const imgs = box.images.map((i) => imageHtml(i.file, i.caption, 'ib-img', from, i)).join('');
     rows.push(`<tr><td colspan="2"><div class="ib-images n${box.images.length}">${imgs}</div></td></tr>`);
   }
   for (const row of box.rows || []) {
     if (typeof row === 'string') { rows.push(`<tr><td colspan="2" class="ib-full">${inline(row, from)}</td></tr>`); continue; }
     if (row.header) { rows.push(`<tr><th colspan="2" class="ib-header">${inline(row.header, from)}</th></tr>`); continue; }
     if (row.full) { rows.push(`<tr><td colspan="2" class="ib-full">${inline(row.full, from)}</td></tr>`); continue; }
-    if (row.image) { rows.push(`<tr><td colspan="2"><div class="ib-images n1">${imageHtml(row.image, row.caption, 'ib-img', from)}</div></td></tr>`); continue; }
+    if (row.image) { rows.push(`<tr><td colspan="2"><div class="ib-images n1">${imageHtml(row.image, row.caption, 'ib-img', from, row)}</div></td></tr>`); continue; }
     const [label, value] = Object.entries(row)[0];
     const sub = label.startsWith('•');
     const lab = sub ? label.replace(/^•\s*/, '') : label;
@@ -197,7 +217,7 @@ function page({ title, body, toc = [], description = '', bodyClass = '', searcha
 <link rel="icon" href="${BASE}assets/crest.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${BASE}assets/fonts.css">
 <link rel="stylesheet" href="${BASE}assets/style.css">
-<script>window.EB_BASE=${JSON.stringify(BASE)};</script>
+<script>window.EB_BASE=${JSON.stringify(BASE)};try{if(localStorage.getItem('eb-admin')==='1')document.documentElement.classList.add('admin')}catch(e){}</script>
 </head>
 <body class="${bodyClass}" id="top">
 <a class="skip" href="#content">Skip to article</a>
@@ -245,6 +265,7 @@ for (const { a, html, toc } of rendered) {
   const edited = lastEdited(a.file, a.updated);
   const links = backlinks.get(a.slug);
   const body = `<article class="article">
+  <div class="admin-only edit-top" data-pagefind-ignore><a href="${editUrl(a.file)}" target="_blank" rel="noopener">Edit this article</a></div>
   <h1 class="headword">${esc(a.display_title || a.title)}</h1>
   <p class="tagline">From ${SITE_NAME}, the free encyclopaedia published by the Royal Encyclopædia Britannica Co.</p>
   ${a.hatnote ? `<div class="hatnote top">${inline(a.hatnote, a)}</div>` : ''}
@@ -255,6 +276,7 @@ for (const { a, html, toc } of rendered) {
   </div>
   <div class="clear"></div>
   ${a.categories.length ? `<div class="catlinks" data-pagefind-ignore><span>Categories:</span> <ul>${a.categories.map((c) => `<li><a href="${catUrl(c)}">${esc(c)}</a></li>`).join('')}</ul></div>` : ''}
+  <div class="admin-only admin-bar" data-pagefind-ignore><a href="${editUrl(a.file)}" target="_blank" rel="noopener">Edit this article</a><a href="${uploadUrl}" target="_blank" rel="noopener">Upload images</a><a href="${BASE}special/images/">Image requests</a><a href="${BASE}special/admin/">Editor guide</a></div>
   <p class="lastmod" data-pagefind-ignore>This page was last edited on ${fmtDate(edited)}.${links ? ` <a href="${BASE}special/links/${encodeURI(a.slug)}/">What links here</a> (${links.size})` : ''}</p>
 </article>`;
   write(path.join(OUT, 'wiki', a.slug, 'index.html'), page({ title: a.title, body, toc, description: a.short || '', searchable: true }));
@@ -291,6 +313,53 @@ write(path.join(OUT, 'special', 'wanted', 'index.html'), page({ title: 'Articles
   <table class="wikitable"><thead><tr><th>Article</th><th>Linked from</th></tr></thead><tbody>
   ${wantedSorted.map(([t, from]) => `<tr id="${esc(slugOf(t))}"><td><span class="redtitle">${esc(t)}</span></td><td>${[...from].map((f) => linkTo(f)).join(', ')}</td></tr>`).join('')}
   </tbody></table></article>` }));
+
+// image requests (editor page)
+const missing = imageRequests.filter((r) => !r.exists);
+const added = imageRequests.filter((r) => r.exists);
+const reqRow = (r) => `<tr><td><code>${esc(r.file)}</code>${r.aspect ? `<br><span class="aspect">${esc(r.aspect)}</span>` : ''}</td>
+  <td><a href="${urlOf(r.from.slug)}">${esc(r.from.title)}</a>${r.caption ? `<br><small>${inline(r.caption)}</small>` : ''}</td>
+  <td>${r.prompt ? `<p class="prompt">${esc(r.prompt)}</p><button type="button" class="copy" data-copy="${esc(r.prompt)}">Copy prompt</button>` : `<span class="muted">${esc(r.note || 'Your own artwork (no prompt)')}</span>`}</td></tr>`;
+write(path.join(OUT, 'special', 'images', 'index.html'), page({ title: 'Image requests',
+  body: `<article class="article"><h1 class="headword">Image requests</h1>
+  <p>Images the articles are waiting for. Generate or find each one, save it with <b>exactly</b> the file name shown, and <a href="${uploadUrl}" target="_blank" rel="noopener">upload it to the images folder</a>. It appears in its article on the next publish, about a minute later.</p>
+  <h2>Waiting (${missing.length})</h2>
+  ${missing.length ? `<table class="wikitable requests"><thead><tr><th>Save as</th><th>Used in</th><th>Prompt</th></tr></thead><tbody>${missing.map(reqRow).join('')}</tbody></table>` : '<p>Nothing waiting.</p>'}
+  <h2>Added (${added.length})</h2>
+  ${added.length ? `<ul class="columns">${added.map((r) => `<li><code>${esc(r.file)}</code> in <a href="${urlOf(r.from.slug)}">${esc(r.from.title)}</a></li>`).join('')}</ul>` : '<p>None yet.</p>'}
+  </article>`, bodyClass: 'page-editor' }));
+
+// editor guide + switch
+write(path.join(OUT, 'special', 'admin', 'index.html'), page({ title: 'Editor tools',
+  body: `<article class="article editor-guide"><h1 class="headword">Editor tools</h1>
+  <div class="notice"><p id="admin-state">Editor tools are <b>off</b> on this device.</p>
+  <button type="button" id="admin-toggle" class="btn">Turn editor tools on</button></div>
+  <p>With editor tools on, every article shows an <b>Edit this article</b> link, and image placeholders show their file name and AI prompt. The setting is remembered by this browser only, so visitors never see them. Only your GitHub account can save changes.</p>
+  <div class="article-body">
+  <h2>Fixing text</h2>
+  <ol><li>Open the article and click <b>Edit this article</b>. GitHub opens the article's file.</li>
+  <li>Make the change and click <b>Commit changes</b>.</li>
+  <li>The site republishes by itself in about a minute.</li></ol>
+  <h2>Adding images</h2>
+  <ol><li>Open <a href="${BASE}special/images/">Image requests</a>, copy a prompt and generate the image.</li>
+  <li>Save it with exactly the file name shown, for example <code>franklin-convention-1787.jpg</code>.</li>
+  <li><a href="${uploadUrl}" target="_blank" rel="noopener">Upload it to the images folder</a> and commit. It replaces the placeholder automatically.</li></ol>
+  <p>To place a picture somewhere new, upload it, then add a line to the article on its own:</p>
+  <pre>{{image|my-picture.jpg|Caption text|right}}</pre>
+  <h2>Markup cheat sheet</h2>
+  <table class="wikitable"><tbody>
+  <tr><td><code>[[Ryan R. Sawyer (1)]]</code></td><td>Link to an article</td></tr>
+  <tr><td><code>[[Ryan R. Sawyer (1)|Sir Ryan]]</code></td><td>Link with different wording</td></tr>
+  <tr><td><code>**bold**</code>, <code>*italic*</code></td><td>Bold and italic</td></tr>
+  <tr><td><code>## Heading</code>, <code>### Subheading</code></td><td>Section headings (they appear in Contents)</td></tr>
+  <tr><td><code>text[^note]</code> and later <code>[^note]: Source.</code></td><td>A footnote</td></tr>
+  <tr><td><code>{{main|Article}}</code></td><td>"Main article:" line under a heading</td></tr>
+  <tr><td><code>{{image|file.jpg|Caption|left}}</code></td><td>A picture (right, left or center)</td></tr>
+  <tr><td><code>{{image request|file=name.jpg|caption=…|aspect=4:3|prompt=…}}</code></td><td>A placeholder with an AI prompt</td></tr>
+  <tr><td><code>{{cn}}</code></td><td>[citation needed]</td></tr>
+  </tbody></table>
+  <p>Infobox fields are the lines between the <code>---</code> markers at the top of the file. Keep the spacing at the start of each line exactly as it is, because the indentation matters there.</p>
+  </div></article>`, bodyClass: 'page-editor' }));
 
 // search + random
 write(path.join(OUT, 'special', 'search', 'index.html'), page({ title: 'Search',

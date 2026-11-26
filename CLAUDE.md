@@ -38,6 +38,12 @@ Values accept Markdown, `[[links]]` and `<br>`.
 - Templates on their own line: `{{main|A|B}}`, `{{see also|A}}`, `{{further|A}}`, `{{hatnote|text}}`, `{{drafting}}` or `{{drafting|what the section will cover}}`, `{{image|file.png|caption|right/left/center}}`, `{{quote|text|attribution}}`, `{{clear}}`.
 - Inline templates: `{{cn}}` (citation needed), `{{lang|la|E pluribus unum}}`.
 
+### Images and image requests
+- When an article needs a picture Ryan doesn't have, add a request: `{{image request|file=short-name.jpg|side=right|aspect=4:3 landscape|caption=…|prompt=…}}`. Use `note=` in place of `prompt=` when AI is the wrong tool, such as real maps, real flags, or his existing artwork. Infobox images take `prompt:`, `aspect:` and `note:` keys the same way.
+- Prompts must be detailed and ready to paste: medium and period style, setting, figures, costume, lighting, palette and aspect, plus explicit exclusions (no text, no modern objects, no stars-and-stripes). Avoid real flags drawn by AI. Never ask for the likeness of a real living person.
+- A request becomes the real image automatically once a file with that name exists in `content/images/`. Every request is listed at `/special/images/`.
+- Ryan turns on editor tools at `/special/admin/`. They're remembered per browser and show the edit links and prompts. He edits through GitHub's web editor and uploads images through GitHub's upload page.
+
 ## House style
 - Written like a modern, high-quality Wikipedia article, from an in-universe present day (2026) unless the article is explicitly period-bound. The tone is neutral, analytical and historical: no editorialising, no loaded words ("ostensibly", "moral zeal"), and attributed opinion only.
 - Use British English and in-universe terms throughout (colonies, Governor-General, Lords Proprietor, Royal Assent, Unity Day, Georgetown, D.V. and so on). The terminology table in the World Bible is the reference.
@@ -46,4 +52,4 @@ Values accept Markdown, `[[links]]` and `<br>`.
 - Infobox figures that Ryan has set (population, GDP, office-holders) stay as he set them unless he changes them.
 
 ## Commits
-Push straight to `main`, because publishing is the point. Keep commit messages short and descriptive, for example "American Colonies: draft Etymology".
+Push straight to `main`, because publishing is the point. Ryan also edits on GitHub, so always run `git pull --rebase` before you change anything and again before you push. Keep commit messages short and descriptive, for example "American Colonies: draft Etymology".

@@ -209,3 +209,29 @@ sup { line-height: 0; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 @media print { .masthead, .rail, .colophon, .catlinks { display: none; } .layout.has-toc { display: block; } }
 .page-search .pagefind-ui__search-input, .page-search .pagefind-ui__search-clear { font-family: var(--sans) !important; }
+
+/* ---------- editor tools (shown only when switched on in this browser) ---------- */
+.admin-only { display: none !important; }
+html.admin .admin-only { display: block !important; }
+html.admin .img-missing { min-height: 0; padding: .6rem; align-items: stretch; text-align: left; }
+html.admin .img-missing > span { text-align: center; }
+.img-request { font: 400 .78rem/1.45 var(--sans); color: var(--ink); margin-top: .4rem; border-top: 1px dashed var(--rule); padding-top: .4rem; }
+.img-request code, .requests code { font-size: .78rem; background: var(--page); padding: 0 .2rem; word-break: break-all; }
+.img-request .prompt { margin: .35rem 0; max-height: 9rem; overflow: auto; color: var(--muted); }
+.img-request a { margin-left: .6rem; }
+.aspect { font: 600 .72rem var(--sans); color: var(--gilt-ink); }
+.muted { color: var(--muted); }
+button.copy, .btn {
+  font: 600 .8rem var(--sans); color: #f4eee0; background: var(--binding); border: 1px solid var(--binding-deep);
+  border-radius: 3px; padding: .25rem .65rem; cursor: pointer;
+}
+button.copy:hover, .btn:hover { background: var(--binding-deep); }
+.btn { font-size: .9rem; padding: .45rem .9rem; }
+.edit-top { float: right; font: 600 .85rem var(--sans); margin-top: .9rem; }
+.admin-bar { margin-top: 1rem; font: 600 .85rem var(--sans); }
+.admin-bar a + a { margin-left: 1.2rem; }
+.requests { width: 100%; }
+.requests td:first-child { width: 14rem; }
+.requests .prompt { margin: 0 0 .4rem; font-size: .85rem; line-height: 1.45; }
+.editor-guide pre { background: var(--panel); border: 1px solid var(--rule); padding: .6rem .8rem; font-size: .85rem; overflow: auto; }
+.editor-guide .notice p { margin: 0 0 .5rem; }
