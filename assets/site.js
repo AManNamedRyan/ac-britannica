@@ -1,0 +1,60 @@
+// Small enhancements: contents highlighting, "On this day", search page.
+(function () {
+  // On narrow screens, tuck the contents box under the article heading, closed.
+  var toc = document.querySelector('.toc');
+  if (toc && window.matchMedia('(max-width: 900px)').matches) {
+    var body = document.querySelector('.article-body');
+    if (body) { body.parentNode.insertBefore(toc, body); toc.querySelector('details').open = false; }
+  }
+
+  // Highlight the section being read in the contents rail.
+  var links = document.querySelectorAll('.toc a[href^="#"]');
+  if (links.length && 'IntersectionObserver' in window) {
+    var map = {};
+    links.forEach(function (a) { map[decodeURIComponent(a.getAttribute('href').slice(1))] = a; });
+    var heads = document.querySelectorAll('.article-body h2[id], .article-body h3[id]');
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && map[e.target.id]) {
+          links.forEach(function (l) { l.classList.remove('active'); });
+          map[e.target.id].classList.add('active');
+        }
+      });
+    }, { rootMargin: '0px 0px -70% 0px' });
+    heads.forEach(function (h) { obs.observe(h); });
+  }
+
+  // On this day: show today's anniversaries, or the next ones coming up.
+  var otd = document.getElementById('otd');
+  if (otd) {
+    var events = {};
+    try { events = JSON.parse(document.getElementById('otd-data').textContent) || {}; } catch (e) {}
+    var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    var now = new Date();
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var keyFor = function (d) { return pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+    var label = function (k) { var p = k.split('-'); return +p[1] + ' ' + months[+p[0] - 1]; };
+    var key = keyFor(now), note = '';
+    if (!events[key]) {
+      for (var i = 1; i <= 366; i++) {
+        var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+        if (events[keyFor(d)]) { key = keyFor(d); note = 'Nothing is recorded for today. The next anniversary is:'; break; }
+      }
+    }
+    var list = events[key] || [];
+    otd.innerHTML = (note ? '<p class="otd-note">' + note + '</p>' : '') +
+      '<p class="otd-date">' + label(key) + '</p><ul>' + list.map(function (e) { return '<li>' + e + '</li>'; }).join('') + '</ul>';
+  }
+
+  // Search page: Pagefind UI, prefilled from ?q=
+  var results = document.getElementById('search-results');
+  if (results) {
+    var start = function () {
+      if (!window.PagefindUI) return setTimeout(start, 50);
+      var ui = new PagefindUI({ element: '#search-results', showSubResults: true, showImages: false, resetStyles: false, translations: { placeholder: 'Search the encyclopaedia', zero_results: 'No articles mention [SEARCH_TERM] yet.' } });
+      var q = new URLSearchParams(location.search).get('q');
+      if (q) { ui.triggerSearch(q); var box = document.getElementById('q'); if (box) box.value = q; }
+    };
+    start();
+  }
+})();

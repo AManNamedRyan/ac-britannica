@@ -1,0 +1,16 @@
+{
+  "name": "ac-britannica",
+  "version": "1.0.0",
+  "description": "Encyclopædia Britannica — the in-universe encyclopaedia of AC World",
+  "scripts": {
+    "build": "node build.js && pagefind --site site",
+    "preview": "npm run build && cd site && python3 -m http.server 8000"
+  },
+  "dependencies": {
+    "gray-matter": "^4.0.3",
+    "markdown-it": "^15.0.3",
+    "markdown-it-footnote": "^4.0.0",
+    "pagefind": "^1.6.0"
+  },
+  "private": true
+}
