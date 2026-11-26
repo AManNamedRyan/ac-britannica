@@ -8,8 +8,6 @@
 const fs = require('fs');
 const path = require('path');
 const matter = require('gray-matter');
-const MarkdownIt = require('markdown-it');
-const footnote = require('markdown-it-footnote');
 const { execSync } = require('child_process');
 
 const ROOT = __dirname;
@@ -18,16 +16,9 @@ const OUT = path.join(ROOT, 'site');
 const BASE = (process.env.BASE || '/').replace(/\/?$/, '/');
 const SITE_NAME = 'Encyclopædia Britannica';
 
-const md = new MarkdownIt({ html: true, typographer: true, linkify: false }).use(footnote);
-md.renderer.rules.footnote_block_open = () => '<ol class="references">\n';
-md.renderer.rules.footnote_block_close = () => '</ol>\n';
-
 // ---------- helpers ----------
-const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const slugOf = (title) => title.trim().replace(/\s+/g, '_');
+const { createRenderer, esc, slugOf, keyOf } = require('./lib/render');
 const urlOf = (slug) => `${BASE}wiki/${encodeURI(slug)}/`;
-const anchorOf = (text) => text.replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, '').trim().replace(/\s+/g, '_');
-const keyOf = (title) => title.trim().toLowerCase().replace(/_/g, ' ').replace(/\s+/g, ' ');
 const rmrf = (p) => fs.rmSync(p, { recursive: true, force: true });
 const write = (file, html) => { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, html); };
 const readYaml = (file) => fs.existsSync(file) ? matter(`---\n${fs.readFileSync(file, 'utf8')}\n---\n`).data : {};
@@ -67,134 +58,21 @@ for (const a of articles) {
 const wanted = new Map(); // missing title -> Set of articles linking to it
 const backlinks = new Map(); // slug -> Set of titles
 
-// ---------- wiki markup ----------
-function linkTo(target, label, from) {
-  const [page, section] = target.split('#');
-  const text = label ?? target.replace(/#.*/, '');
-  if (!page) return `<a href="#${esc(anchorOf(section))}">${esc(text)}</a>`;
-  const a = lookup.get(keyOf(page));
-  if (a) {
-    if (from) { if (!backlinks.has(a.slug)) backlinks.set(a.slug, new Set()); backlinks.get(a.slug).add(from.title); }
-    return `<a href="${urlOf(a.slug)}${section ? '#' + encodeURI(anchorOf(section)) : ''}">${esc(text)}</a>`;
-  }
-  if (from) { const k = page.trim(); if (!wanted.has(k)) wanted.set(k, new Set()); wanted.get(k).add(from.title); }
-  return `<a class="new" href="${BASE}special/wanted/#${encodeURI(slugOf(page))}" title="${esc(page)} (article not yet written)">${esc(text)}</a>`;
-}
-const wikilinks = (src, from) => src.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, t, l) => linkTo(t.trim(), l?.trim(), from));
-
-const listJoin = (items) => items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
-
+// ---------- wiki markup (shared with the in-page editor) ----------
 const REPO = 'AManNamedRyan/ac-britannica';
 const uploadUrl = `https://github.com/${REPO}/upload/main/content/images`;
 const editUrl = (file) => `https://github.com/${REPO}/edit/main/content/articles/${encodeURIComponent(path.basename(file))}`;
 const imageRequests = []; // every image an article asks for, found or not
-
-// opts: { prompt, aspect } — a missing image with a prompt becomes an admin-side image request
-function imageHtml(file, caption, cls = 'thumb right', from, opts = {}) {
-  const exists = file && fs.existsSync(path.join(CONTENT, 'images', file));
-  if (from && file && !imageRequests.some((r) => r.file === file && r.from === from)) {
-    imageRequests.push({ file, caption, from, exists, prompt: opts.prompt || '', aspect: opts.aspect || '', note: opts.note || '' });
-  }
-  let img;
-  if (exists) img = `<img src="${BASE}images/${encodeURI(file)}" alt="${esc(caption || '')}" loading="lazy">`;
-  else {
-    const req = `<div class="admin-only img-request"><b>Save as</b> <code>${esc(file || '')}</code>${opts.aspect ? ` <span class="aspect">${esc(opts.aspect)}</span>` : ''}
-      ${opts.prompt ? `<p class="prompt">${esc(opts.prompt)}</p><button type="button" class="copy" data-copy="${esc(opts.prompt)}">Copy prompt</button>` : `<p class="prompt muted">${esc(opts.note || 'No prompt: use your own artwork.')}</p>`}
-      <a href="${uploadUrl}" target="_blank" rel="noopener">Upload</a></div>`;
-    img = `<div class="img-missing"><span>Image to be added</span>${req}</div>`;
-  }
-  return `<figure class="${cls}">${img}${caption ? `<figcaption>${inline(caption, from)}</figcaption>` : ''}</figure>`;
-}
-// named template args: file=..|caption=..
-const named = (args) => Object.fromEntries(args.map((a) => { const m = a.match(/^([a-z]+)\s*=\s*([\s\S]*)$/i); return m ? [m[1].toLowerCase(), m[2].trim()] : [null, a]; }).filter(([k]) => k));
-
-// split template arguments on | but not inside [[link|label]]
-function splitArgs(inner) {
-  const out = []; let cur = ''; let depth = 0;
-  for (let i = 0; i < inner.length; i++) {
-    if (inner.startsWith('[[', i)) { depth++; cur += '[['; i++; continue; }
-    if (inner.startsWith(']]', i) && depth) { depth--; cur += ']]'; i++; continue; }
-    if (inner[i] === '|' && !depth) { out.push(cur.trim()); cur = ''; continue; }
-    cur += inner[i];
-  }
-  out.push(cur.trim());
-  return out;
-}
-
-// {{template|arg|arg}} — block-level templates on their own line, inline ones anywhere
-function templates(src, from) {
-  const block = (html) => `\n\n${html}\n\n`;
-  return src.replace(/\{\{([^{}]+)\}\}/g, (whole, inner) => {
-    const [nameRaw, ...args] = splitArgs(inner);
-    const name = nameRaw.toLowerCase();
-    const links = () => listJoin(args.map((t) => linkTo(t, undefined, from)));
-    switch (name) {
-      case 'main': return block(`<div class="hatnote">Main article${args.length > 1 ? 's' : ''}: ${links()}</div>`);
-      case 'see also': return block(`<div class="hatnote">See also: ${links()}</div>`);
-      case 'further': return block(`<div class="hatnote">Further information: ${links()}</div>`);
-      case 'hatnote': return block(`<div class="hatnote">${inline(args.join('|'), from)}</div>`);
-      case 'drafting': return block(`<div class="notice drafting"><strong>This section is being written.</strong> ${args[0] ? inline(args[0], from) : 'It will cover the subjects listed in its headings.'}</div>`);
-      case 'image': return block(imageHtml(args[0], args[1], `thumb ${args[2] || 'right'}`, from));
-      case 'image request': {
-        const o = named(args);
-        return block(imageHtml(o.file, o.caption, `thumb ${o.side || 'right'}`, from, { prompt: o.prompt, aspect: o.aspect, note: o.note }));
-      }
-      case 'quote': return block(`<blockquote class="cquote"><p>${inline(args[0], from)}</p>${args[1] ? `<cite>${inline(args[1], from)}</cite>` : ''}</blockquote>`);
-      case 'reflist': return block('<div data-reflist></div>');
-      case 'clear': return block('<div class="clear"></div>');
-      case 'cn': case 'citation needed': return '<sup class="cn">[<i>citation needed</i>]</sup>';
-      case 'lang': return `<i lang="${esc(args[0])}">${esc(args[1])}</i>`;
-      default: return whole;
-    }
-  });
-}
-function inline(src, from) { return md.renderInline(wikilinks(templates(String(src), from), from)).replace(/\n/g, '<br>'); }
-
-// ---------- infobox ----------
-function infobox(box, from) {
-  if (!box) return '';
-  const rows = [];
-  if (box.title) rows.push(`<tr><th colspan="2" class="ib-title">${inline(box.title, from)}</th></tr>`);
-  if (box.subtitle) rows.push(`<tr><td colspan="2" class="ib-subtitle">${inline(box.subtitle, from)}</td></tr>`);
-  if (box.images) {
-    const imgs = box.images.map((i) => imageHtml(i.file, i.caption, 'ib-img', from, i)).join('');
-    rows.push(`<tr><td colspan="2"><div class="ib-images n${box.images.length}">${imgs}</div></td></tr>`);
-  }
-  for (const row of box.rows || []) {
-    if (typeof row === 'string') { rows.push(`<tr><td colspan="2" class="ib-full">${inline(row, from)}</td></tr>`); continue; }
-    if (row.header) { rows.push(`<tr><th colspan="2" class="ib-header">${inline(row.header, from)}</th></tr>`); continue; }
-    if (row.full) { rows.push(`<tr><td colspan="2" class="ib-full">${inline(row.full, from)}</td></tr>`); continue; }
-    if (row.image) { rows.push(`<tr><td colspan="2"><div class="ib-images n1">${imageHtml(row.image, row.caption, 'ib-img', from, row)}</div></td></tr>`); continue; }
-    const [label, value] = Object.entries(row)[0];
-    const sub = label.startsWith('•');
-    const lab = sub ? label.replace(/^•\s*/, '') : label;
-    rows.push(`<tr class="${sub ? 'ib-sub' : ''}"><th scope="row">${inline(lab, from)}</th><td>${inline(value, from)}</td></tr>`);
-  }
-  return `<table class="infobox">${rows.join('\n')}</table>`;
-}
-
-// ---------- render one article ----------
-function renderArticle(a) {
-  let html = md.render(wikilinks(templates(a.body, a), a));
-  // headings: ids + collect toc
-  const toc = [];
-  const used = new Set();
-  html = html.replace(/<h([23])>(.*?)<\/h\1>/g, (_, lvl, text) => {
-    let id = anchorOf(text); let n = 2;
-    while (used.has(id)) id = `${anchorOf(text)}_${n++}`;
-    used.add(id);
-    toc.push({ lvl: +lvl, id, text: text.replace(/<[^>]+>/g, '') });
-    return `<h${lvl} id="${esc(id)}">${text}</h${lvl}>`;
-  });
-  // move footnotes under {{reflist}} (or a generated References heading)
-  const fn = html.match(/<hr class="footnotes-sep">\s*<section class="footnotes">([\s\S]*?)<\/section>/);
-  if (fn) {
-    html = html.replace(fn[0], '');
-    if (html.includes('<div data-reflist></div>')) html = html.replace('<div data-reflist></div>', `<div class="reflist">${fn[1]}</div>`);
-    else { html += `<h2 id="References">References</h2><div class="reflist">${fn[1]}</div>`; toc.push({ lvl: 2, id: 'References', text: 'References' }); }
-  } else html = html.replace('<div data-reflist></div>', '');
-  return { html, toc };
-}
+const R = createRenderer({
+  BASE, REPO,
+  findArticle: (t) => lookup.get(keyOf(t)) || null,
+  imageExists: (f) => fs.existsSync(path.join(CONTENT, 'images', f)),
+  onLink: (from, a) => { if (!backlinks.has(a.slug)) backlinks.set(a.slug, new Set()); backlinks.get(a.slug).add(from.title); },
+  onWanted: (from, t) => { if (!wanted.has(t)) wanted.set(t, new Set()); wanted.get(t).add(from.title); },
+  onImage: (r) => { if (!imageRequests.some((x) => x.file === r.file && x.from === r.from)) imageRequests.push(r); },
+});
+const { linkTo, inline, imageHtml, infobox } = R;
+const renderArticle = (a) => R.renderBody(a.body, a);
 
 // ---------- page shell ----------
 const crest = fs.readFileSync(path.join(ROOT, 'assets', 'crest.svg'), 'utf8');
@@ -264,8 +142,8 @@ const catUrl = (c) => `${BASE}category/${encodeURI(slugOf(c))}/`;
 for (const { a, html, toc } of rendered) {
   const edited = lastEdited(a.file, a.updated);
   const links = backlinks.get(a.slug);
-  const body = `<article class="article">
-  <div class="admin-only edit-top" data-pagefind-ignore><a href="${editUrl(a.file)}" target="_blank" rel="noopener">Edit this article</a></div>
+  const body = `<article class="article" data-source="content/articles/${esc(path.basename(a.file))}" data-title="${esc(a.title)}" data-slug="${esc(a.slug)}">
+  <div class="admin-only edit-top" data-pagefind-ignore></div>
   <h1 class="headword">${esc(a.display_title || a.title)}</h1>
   <p class="tagline">From ${SITE_NAME}, the free encyclopaedia published by the Royal Encyclopædia Britannica Co.</p>
   ${a.hatnote ? `<div class="hatnote top">${inline(a.hatnote, a)}</div>` : ''}
@@ -276,7 +154,7 @@ for (const { a, html, toc } of rendered) {
   </div>
   <div class="clear"></div>
   ${a.categories.length ? `<div class="catlinks" data-pagefind-ignore><span>Categories:</span> <ul>${a.categories.map((c) => `<li><a href="${catUrl(c)}">${esc(c)}</a></li>`).join('')}</ul></div>` : ''}
-  <div class="admin-only admin-bar" data-pagefind-ignore><a href="${editUrl(a.file)}" target="_blank" rel="noopener">Edit this article</a><a href="${uploadUrl}" target="_blank" rel="noopener">Upload images</a><a href="${BASE}special/images/">Image requests</a><a href="${BASE}special/admin/">Editor guide</a></div>
+  <div class="admin-only admin-bar" data-pagefind-ignore><a href="${editUrl(a.file)}" target="_blank" rel="noopener">Edit on GitHub</a><a href="${uploadUrl}" target="_blank" rel="noopener">Upload images</a><a href="${BASE}special/images/">Image requests</a><a href="${BASE}special/admin/">Editor guide</a></div>
   <p class="lastmod" data-pagefind-ignore>This page was last edited on ${fmtDate(edited)}.${links ? ` <a href="${BASE}special/links/${encodeURI(a.slug)}/">What links here</a> (${links.size})` : ''}</p>
 </article>`;
   write(path.join(OUT, 'wiki', a.slug, 'index.html'), page({ title: a.title, body, toc, description: a.short || '', searchable: true }));
@@ -334,10 +212,41 @@ write(path.join(OUT, 'special', 'admin', 'index.html'), page({ title: 'Editor to
   body: `<article class="article editor-guide"><h1 class="headword">Editor tools</h1>
   <div class="notice"><p id="admin-state">Editor tools are <b>off</b> on this device.</p>
   <button type="button" id="admin-toggle" class="btn">Turn editor tools on</button></div>
-  <p>With editor tools on, every article shows an <b>Edit this article</b> link, and image placeholders show their file name and AI prompt. The setting is remembered by this browser only, so visitors never see them. Only your GitHub account can save changes.</p>
+  <p>With editor tools on, articles show <b>edit</b> links, and image placeholders show their file name, AI prompt and an upload drop zone. The setting is remembered by this browser only, so visitors never see them. Only your GitHub account can save changes.</p>
   <div class="article-body">
-  <h2>Fixing text</h2>
-  <ol><li>Open the article and click <b>Edit this article</b>. GitHub opens the article's file.</li>
+  <section class="admin-only">
+  <h2>Connect this browser to GitHub</h2>
+  <p>To save edits from the site itself, this browser needs a GitHub access token. It works like a password that only opens this one repository. You only do this once per device.</p>
+  <ol>
+    <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub's new fine-grained token page</a> (you'll be signed in as AManNamedRyan).</li>
+    <li><b>Token name:</b> Britannica editor. <b>Expiration:</b> 1 year, or whatever you prefer.</li>
+    <li><b>Repository access:</b> choose <i>Only select repositories</i> and pick <b>ac-britannica</b>.</li>
+    <li><b>Permissions → Repository permissions → Contents:</b> set it to <b>Read and write</b>. Leave everything else as it is.</li>
+    <li>Click <b>Generate token</b>, copy it (it starts with <code>github_pat_</code>) and paste it below.</li>
+  </ol>
+  <form id="token-form" class="eb-form" autocomplete="off">
+    <label for="token-input" class="visually-hidden">Access token</label>
+    <input id="token-input" type="password" placeholder="Paste your github_pat_… token" spellcheck="false">
+    <button type="submit" class="btn">Save token</button>
+    <button type="button" id="token-remove">Remove from this browser</button>
+  </form>
+  <p id="token-state" class="muted">Loading…</p>
+  <p class="muted">The token is stored only in this browser. It is never written into the site or sent anywhere except GitHub. Anyone using this browser profile could edit the encyclopaedia, so don't save it on a shared computer.</p>
+  <h2>Start a new article</h2>
+  <form id="new-article" class="eb-form stack">
+    <label>Title <input name="title" required placeholder="e.g. Ryan R. Sawyer (1)"></label>
+    <label>Short description <input name="short" placeholder="e.g. 1st Governor-General of the American Colonies"></label>
+    <button type="submit" class="btn">Create article</button>
+  </form>
+  <p id="new-state" class="muted"></p>
+  </section>
+  <h2>Editing on the page</h2>
+  <ul><li>Each heading has a small <b>edit</b> link. It opens that section with a live preview beside it, and <b>Save and publish</b> commits the change.</li>
+  <li>The buttons above the title edit the introduction, the infobox and details, or the whole article at once.</li>
+  <li>Drag a picture onto any “Image to be added” box, or click <b>Choose image</b>, and it uploads under the right file name.</li>
+  <li>In the editor, <b>Insert image</b> uploads a new picture and places it where your cursor is.</li></ul>
+  <h2>Fixing text on GitHub instead</h2>
+  <ol><li>Click <b>Edit on GitHub</b> at the bottom of an article. GitHub opens the article's file.</li>
   <li>Make the change and click <b>Commit changes</b>.</li>
   <li>The site republishes by itself in about a minute.</li></ol>
   <h2>Adding images</h2>
@@ -352,7 +261,7 @@ write(path.join(OUT, 'special', 'admin', 'index.html'), page({ title: 'Editor to
   <tr><td><code>[[Ryan R. Sawyer (1)|Sir Ryan]]</code></td><td>Link with different wording</td></tr>
   <tr><td><code>**bold**</code>, <code>*italic*</code></td><td>Bold and italic</td></tr>
   <tr><td><code>## Heading</code>, <code>### Subheading</code></td><td>Section headings (they appear in Contents)</td></tr>
-  <tr><td><code>text[^note]</code> and later <code>[^note]: Source.</code></td><td>A footnote</td></tr>
+  <tr><td><code>text^[Source.]</code></td><td>A footnote (the Footnote button does this)</td></tr>
   <tr><td><code>{{main|Article}}</code></td><td>"Main article:" line under a heading</td></tr>
   <tr><td><code>{{image|file.jpg|Caption|left}}</code></td><td>A picture (right, left or center)</td></tr>
   <tr><td><code>{{image request|file=name.jpg|caption=…|aspect=4:3|prompt=…}}</code></td><td>A placeholder with an AI prompt</td></tr>
@@ -367,6 +276,13 @@ write(path.join(OUT, 'special', 'search', 'index.html'), page({ title: 'Search',
   <link href="${BASE}pagefind/pagefind-ui.css" rel="stylesheet"><script src="${BASE}pagefind/pagefind-ui.js"></script>`, bodyClass: 'page-search' }));
 write(path.join(OUT, 'special', 'random', 'index.html'), `<!DOCTYPE html><meta charset="utf-8"><title>Random article</title><script>
 var a=${JSON.stringify(articles.map((a) => urlOf(a.slug)))};location.replace(a[Math.floor(Math.random()*a.length)]);</script>`);
+
+// data for the in-page editor, and the editor itself
+write(path.join(OUT, 'data', 'manifest.json'), JSON.stringify({
+  articles: articles.map((a) => ({ title: a.title, slug: a.slug, redirects: a.redirects })),
+  images: fs.existsSync(path.join(CONTENT, 'images')) ? fs.readdirSync(path.join(CONTENT, 'images')).filter((f) => !f.startsWith('.')) : [],
+}));
+require('esbuild').buildSync({ entryPoints: [path.join(ROOT, 'editor', 'editor.js')], bundle: true, minify: true, format: 'iife', target: 'es2020', outfile: path.join(OUT, 'assets', 'editor.js'), logLevel: 'warning' });
 
 // main page
 const mainData = readYaml(path.join(CONTENT, 'main.yml'));

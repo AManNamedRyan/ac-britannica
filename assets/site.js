@@ -1,5 +1,12 @@
 // Small enhancements: contents highlighting, "On this day", search page.
 (function () {
+  // Load the in-page editor when editor tools are on
+  var loadEditor = function () {
+    if (document.getElementById('eb-editor-js')) return;
+    var sc = document.createElement('script'); sc.id = 'eb-editor-js'; sc.src = (window.EB_BASE || '/') + 'assets/editor.js'; document.body.appendChild(sc);
+  };
+  if (document.documentElement.classList.contains('admin')) loadEditor();
+
   // Editor tools switch (remembered per browser)
   var root = document.documentElement;
   var toggle = document.getElementById('admin-toggle');
@@ -16,6 +23,7 @@
       root.classList.toggle('admin', on);
       try { on ? localStorage.setItem('eb-admin', '1') : localStorage.removeItem('eb-admin'); } catch (e) {}
       paint();
+      if (on) loadEditor();
     });
   }
 

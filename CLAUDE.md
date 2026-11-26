@@ -34,7 +34,7 @@ Values accept Markdown, `[[links]]` and `<br>`.
 
 ### Body markup
 - `[[Title]]`, `[[Title|label]]`, `[[Title#Section|label]]`. A link to an article that doesn't exist yet turns red and is listed on `/special/wanted/`.
-- Footnotes: `text[^key]` … `[^key]: Source.` They are gathered where `{{reflist}}` appears.
+- Footnotes: inline `text^[Source.]` (what the editor's Footnote button inserts) or `text[^key]` … `[^key]: Source.` They are gathered where `{{reflist}}` appears.
 - Templates on their own line: `{{main|A|B}}`, `{{see also|A}}`, `{{further|A}}`, `{{hatnote|text}}`, `{{drafting}}` or `{{drafting|what the section will cover}}`, `{{image|file.png|caption|right/left/center}}`, `{{quote|text|attribution}}`, `{{clear}}`.
 - Inline templates: `{{cn}}` (citation needed), `{{lang|la|E pluribus unum}}`.
 
@@ -42,6 +42,7 @@ Values accept Markdown, `[[links]]` and `<br>`.
 - When an article needs a picture Ryan doesn't have, add a request: `{{image request|file=short-name.jpg|side=right|aspect=4:3 landscape|caption=…|prompt=…}}`. Use `note=` in place of `prompt=` when AI is the wrong tool, such as real maps, real flags, or his existing artwork. Infobox images take `prompt:`, `aspect:` and `note:` keys the same way.
 - Prompts must be detailed and ready to paste: medium and period style, setting, figures, costume, lighting, palette and aspect, plus explicit exclusions (no text, no modern objects, no stars-and-stripes). Avoid real flags drawn by AI. Never ask for the likeness of a real living person.
 - A request becomes the real image automatically once a file with that name exists in `content/images/`. Every request is listed at `/special/images/`.
+- **In-page editor** (`editor/editor.js`, bundled by `build.js` with esbuild): when editor tools are on, headings get [edit] links that open a split editor with a live preview, rendered by the same `lib/render.js` as the build. It saves through the GitHub contents API using Ryan's fine-grained token, which is kept in his browser's localStorage only. Image placeholders become drop zones. Keep `lib/render.js` free of Node-only APIs so it bundles for the browser. Rendered headings carry `data-section="n"` matching `splitSections()`.
 - Ryan turns on editor tools at `/special/admin/`. They're remembered per browser and show the edit links and prompts. He edits through GitHub's web editor and uploads images through GitHub's upload page.
 
 ## House style

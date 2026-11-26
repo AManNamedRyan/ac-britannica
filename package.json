@@ -8,9 +8,13 @@
   },
   "dependencies": {
     "gray-matter": "^4.0.3",
+    "js-yaml": "^4.3.2",
     "markdown-it": "^15.0.3",
     "markdown-it-footnote": "^4.0.0",
     "pagefind": "^1.6.0"
   },
-  "private": true
+  "private": true,
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
 }
