@@ -18,6 +18,7 @@ infobox:
   images:
     - file: ac-flag.png
       caption: Flag
+      border: true
       aspect: "3:2, transparent or white background"
       note: Your existing flag artwork from the old Flags article.
     - file: ac-arms.png
