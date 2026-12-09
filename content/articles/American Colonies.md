@@ -22,8 +22,17 @@ infobox:
       note: Your existing flag artwork from the old Flags article.
     - file: ac-arms.png
       caption: Coat of arms
-      aspect: "roughly square, transparent background"
-      note: Your existing coat of arms artwork.
+      aspect: "1:1 square, transparent background"
+      prompt: >-
+        Create the full coat of arms (heraldic achievement) of the British Colonies of America, an imagined dominion of the British Empire, as a clean flat vector heraldic illustration in the style of modern official British and Commonwealth state arms, like the vector royal arms of the United Kingdom and of Canada on Wikimedia Commons. Square 1:1 image on a transparent background, the whole achievement centred with even margins and symmetrical about the centre line except where noted.
+        STYLE: crisp, even-weight dark-brown outlines; flat heraldic colours with at most one subtle shading tone per area to show form; every element drawn in the same hand. No gradients, textures, glows, photorealism or 3D rendering. Colours: heraldic red (#C8102E), royal blue (#012169), gold (#F1BF00, shaded with #C99700), pure white, grass green (#3A7D2C), and natural browns for the eagles only.
+        SHIELD (centre): a traditional heater-shaped shield divided horizontally. The upper 45% is the Royal Arms of the United Kingdom, quartered: top-left and bottom-right are red, each with three gold lions walking and facing the viewer, stacked vertically, with blue claws and tongues; top-right is gold with a red rampant lion inside a thin red double border set with fleurs-de-lis; bottom-left is blue with a gold harp with white strings. The lower 55% has exactly 13 vertical stripes, 7 white and 6 red, beginning and ending with white. A thin gold line separates the two halves.
+        RING: around the shield, a circular royal-blue ribbon edged in gold and buckled at the bottom, inscribed FIDELITAS ET CONCORDIA in gold Roman capitals.
+        HELM AND CREST: above the shield, a gold barred royal helm facing forward, with gold mantling lined with white ermine flowing down both sides in symmetrical scrolling leaves. On the helm sits a Tudor Crown (rounded arches, red velvet cap, ermine band, jewels, a cross on top). Standing on that crown is the crest: a bald eagle facing left with wings raised, white head and tail, brown body, gold beak and talons, wearing a small Tudor Crown.
+        SUPPORTERS: on the viewer's left, a gold lion standing on its hind legs with its head turned to face the viewer, wearing a Tudor Crown, red tongue and claws; on the viewer's right, a bald eagle standing upright with wings raised, white head, brown body, gold beak and talons, facing the shield. Both hold up the shield.
+        COMPARTMENT: both supporters stand on a low grassy green mound with a red-and-white Tudor rose, a purple thistle, a green shamrock and white four-petalled dogwood blossoms growing from it.
+        MOTTO: a royal-blue scroll with gold edges and turned-back ends sweeps across the front of the mound, inscribed E PLURIBUS UNUM in gold Roman capitals.
+        EXCLUDE: any other text or lettering, stars, American flags, olive branches, arrows, clouds or rays, extra animals, background scenery or frames. Spell both mottoes exactly as given.
   rows:
     - full: "**Motto:** \"God Save the King\"<br>**Traditional motto:** *E pluribus unum* (Latin, \"Out of many, one\")"
     - full: "**Anthem:** \"America the Beautiful\"<br>**Royal anthem:** \"God Save the King\""
