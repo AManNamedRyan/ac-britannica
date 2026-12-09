@@ -281,6 +281,61 @@ write(path.join(OUT, 'special', 'images', 'index.html'), page({ title: 'Image re
   ${added.length ? `<ul class="columns">${added.map((r) => `<li><code>${esc(r.file)}</code> in <a href="${urlOf(r.from.slug)}">${esc(r.from.title)}</a></li>`).join('')}</ul>` : '<p>None yet.</p>'}
   </article>`, bodyClass: 'page-editor' }));
 
+// file description pages (/file/<name>/) and the media viewer's data
+const imgMeta = readYaml(path.join(CONTENT, 'images.yml'));
+function imageSize(buf) {
+  if (buf.slice(1, 4).toString() === 'PNG') return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) };
+  if (buf[0] === 0xff && buf[1] === 0xd8) {
+    let i = 2;
+    while (i < buf.length) {
+      if (buf[i] !== 0xff) { i++; continue; }
+      const m = buf[i + 1], len = buf.readUInt16BE(i + 2);
+      if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) return { w: buf.readUInt16BE(i + 7), h: buf.readUInt16BE(i + 5) };
+      i += 2 + len;
+    }
+  }
+  if (buf.slice(0, 4).toString() === 'RIFF' && buf.slice(8, 12).toString() === 'WEBP') {
+    const t = buf.slice(12, 16).toString();
+    if (t === 'VP8X') return { w: 1 + buf.readUIntLE(24, 3), h: 1 + buf.readUIntLE(27, 3) };
+    if (t === 'VP8 ') return { w: buf.readUInt16LE(26) & 0x3fff, h: buf.readUInt16LE(28) & 0x3fff };
+    if (t === 'VP8L') { const b = buf.readUInt32LE(21); return { w: (b & 0x3fff) + 1, h: ((b >> 14) & 0x3fff) + 1 }; }
+  }
+  return null;
+}
+const fmtBytes = (n) => n >= 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.round(n / 1024)} KB`;
+const fileUrl = (f) => `${BASE}file/${encodeURI(f)}/`;
+const imgDir = path.join(CONTENT, 'images');
+const imageFiles = fs.existsSync(imgDir) ? fs.readdirSync(imgDir).filter((f) => /\.(png|jpe?g|gif|webp|svg)$/i.test(f)).sort() : [];
+const mediaData = {};
+for (const f of imageFiles) {
+  const buf = fs.readFileSync(path.join(imgDir, f));
+  const dim = imageSize(buf);
+  const meta = imgMeta[f] || {};
+  const uses = imageRequests.filter((r) => r.exists && r.file === f);
+  const usedIn = [...new Map(uses.map((r) => [r.from.url || urlOf(r.from.slug), r.from])).entries()];
+  const desc = meta.description || (uses.find((r) => r.caption) || {}).caption || '';
+  mediaData[f] = { description: desc ? inline(desc) : '', author: meta.author ? inline(meta.author) : '', licence: meta.licence ? inline(meta.licence) : '',
+    w: dim && dim.w, h: dim && dim.h, size: fmtBytes(buf.length), url: fileUrl(f) };
+  const rows = [['Description', desc], ['Date', meta.date], ['Author', meta.author], ['Source', meta.source], ['Licence', meta.licence]]
+    .filter(([, v]) => v).map(([k, v]) => `<tr><th scope="row">${k}</th><td>${inline(String(v))}</td></tr>`).join('');
+  write(path.join(OUT, 'file', f, 'index.html'), page({ title: `File:${f}`, description: desc ? desc.replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1') : f,
+    body: `<article class="article file-page"><h1 class="headword">File:${esc(f)}</h1>
+  <figure class="file-full"><a href="${BASE}images/${encodeURI(f)}"><img src="${BASE}images/${encodeURI(f)}" alt="${esc(f)}"></a>
+  <figcaption><a href="${BASE}images/${encodeURI(f)}">Original file</a>${dim ? ` (${dim.w.toLocaleString('en-GB')} × ${dim.h.toLocaleString('en-GB')} pixels` : ' ('}${dim ? ', ' : ''}file size: ${fmtBytes(buf.length)}) · <a href="${BASE}images/${encodeURI(f)}" download>Download</a></figcaption></figure>
+  <h2>Summary</h2>
+  ${rows ? `<table class="wikitable file-info"><tbody>${rows}</tbody></table>` : '<p class="muted">No description has been added for this file yet.</p>'}
+  <h2>File usage</h2>
+  ${usedIn.length ? `<p>The following pages use this file:</p><ul>${usedIn.map(([u, pg]) => `<li><a href="${u}">${esc(pg.title)}</a></li>`).join('')}</ul>` : '<p>No pages use this file.</p>'}
+  <p class="admin-only muted" data-pagefind-ignore>Add or change this file's description, author, source and licence in <code>content/images.yml</code>.</p>
+  </article>` }));
+}
+write(path.join(OUT, 'data', 'media.json'), JSON.stringify(mediaData));
+write(path.join(OUT, 'special', 'files', 'index.html'), page({ title: 'All files',
+  body: `<article class="article"><h1 class="headword">All files</h1>
+  <p>Every image in the encyclopaedia. Select one to see its description and where it is used.</p>
+  <ul class="gallery">${imageFiles.map((f) => `<li><a href="${fileUrl(f)}"><img src="${BASE}images/${encodeURI(f)}" alt="" loading="lazy"><span>${esc(f)}</span></a></li>`).join('')}</ul>
+  </article>` }));
+
 // editor guide + switch
 write(path.join(OUT, 'special', 'admin', 'index.html'), page({ title: 'Editor tools',
   body: `<article class="article editor-guide"><h1 class="headword">Editor tools</h1>
@@ -388,7 +443,7 @@ const mainBody = `<div class="mainpage">
     <section class="mp-box mp-browse">
       <h2>Browse the encyclopaedia</h2>
       <ul class="columns">${[...categories.keys()].sort().map((c) => `<li><a href="${catUrl(c)}">${esc(c)}</a></li>`).join('')}</ul>
-      <p class="more"><a href="${BASE}special/all/">All articles</a> <a href="${BASE}special/wanted/">Articles not yet written</a></p>
+      <p class="more"><a href="${BASE}special/all/">All articles</a> <a href="${BASE}special/wanted/">Articles not yet written</a> <a href="${BASE}special/files/">All files</a></p>
     </section>
   </div>
 </div>`;

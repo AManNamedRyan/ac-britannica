@@ -1,0 +1,36 @@
+# Details shown on each image's file page (/file/<name>/) and in the media viewer.
+# Every field is optional. Values accept Markdown and [[links]].
+# description: what the picture shows · date · author · source · licence
+
+ac-flag.png:
+  description: Flag of the [[American Colonies]]
+  author: AManNamedRyan
+  source: Own work
+
+ac-arms.png:
+  description: Coat of arms of the [[American Colonies]]
+  date: 9 December 2026
+  author: AManNamedRyan
+  source: Generated with ChatGPT from a prompt written with Claude; stripes corrected to thirteen
+
+ac-orthographic.png:
+  description: Location of the [[American Colonies]], showing the colonies and capital district (dark green) and the territories (light green)
+  date: 9 December 2026
+  author: Claude, for AManNamedRyan
+  source: Drawn from Natural Earth 1:10m boundary data with `tools/ac_orthographic.py`
+  licence: Map data in the public domain
+
+franklin-convention-1787.jpg:
+  description: Benjamin Franklin reading a draft preamble to the [[Constitutional Convention (1787)|Constitutional Convention]], 26 May 1787 (modern illustration)
+  author: AManNamedRyan
+  source: AI-generated illustration
+
+cahokia-c1150.jpg:
+  description: Reconstruction of [[Cahokia]] at its height, about 1150 (modern illustration)
+  author: AManNamedRyan
+  source: AI-generated illustration
+
+james-fort-1614.jpg:
+  description: James Fort at [[Jamestown, Virginia|Jamestown]] as it may have appeared about 1614 (modern illustration)
+  author: AManNamedRyan
+  source: AI-generated illustration

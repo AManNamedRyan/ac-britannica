@@ -159,3 +159,101 @@
   });
   paint();
 })();
+
+// Media viewer: click any picture to see it large with its caption, credit and download links.
+(function () {
+  const BASE = window.EB_BASE || '/';
+  const links = () => [...document.querySelectorAll('main a.media-link')].filter((a) => !a.closest('.eb-sheet, .eb-editor, .eb-preview'));
+  if (!document.querySelector('main a.media-link')) return;
+  let data = null, list = [], idx = 0, lastFocus = null, view = null;
+  const loadData = () => data ? Promise.resolve(data) : fetch(BASE + 'data/media.json').then((r) => r.json()).then((d) => (data = d)).catch(() => (data = {}));
+  const icon = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const I = {
+    close: icon('<path d="M6 6l12 12M18 6L6 18"/>'),
+    full: icon('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'),
+    prev: icon('<path d="M15 5l-7 7 7 7"/>'), next: icon('<path d="M9 5l7 7-7 7"/>'),
+    down: icon('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'), share: icon('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'),
+  };
+  function build() {
+    view = document.createElement('div');
+    view.className = 'mv'; view.hidden = true;
+    view.setAttribute('role', 'dialog'); view.setAttribute('aria-modal', 'true'); view.setAttribute('aria-label', 'Media viewer');
+    view.innerHTML = `<div class="mv-top"><span class="mv-count"></span><button type="button" class="mv-btn mv-close" aria-label="Close">${I.close}</button><button type="button" class="mv-btn mv-full" aria-label="Full screen">${I.full}</button></div>
+      <div class="mv-stage"><img alt=""></div>
+      <button type="button" class="mv-nav mv-prev" aria-label="Previous image">${I.prev}</button><button type="button" class="mv-nav mv-next" aria-label="Next image">${I.next}</button>
+      <div class="mv-panel"><div class="mv-info"><p class="mv-title"></p><p class="mv-desc"></p><p class="mv-credit"></p></div>
+      <div class="mv-actions"><a class="mv-more btn">More details</a><a class="mv-btn mv-dl" aria-label="Download original" title="Download original" download>${I.down}</a><button type="button" class="mv-btn mv-share" aria-label="Copy link to this image" title="Copy link to this image">${I.share}</button><span class="mv-toast" role="status"></span></div></div>`;
+    document.body.appendChild(view);
+    view.querySelector('.mv-close').onclick = close;
+    view.querySelector('.mv-prev').onclick = () => go(-1);
+    view.querySelector('.mv-next').onclick = () => go(1);
+    view.querySelector('.mv-full').onclick = () => document.fullscreenElement ? document.exitFullscreen() : view.requestFullscreen && view.requestFullscreen();
+    view.querySelector('.mv-stage').onclick = (e) => { if (e.target.tagName !== 'IMG') close(); };
+    view.querySelector('.mv-share').onclick = () => {
+      const t = view.querySelector('.mv-toast');
+      navigator.clipboard.writeText(location.href).then(() => { t.textContent = 'Link copied'; }, () => { t.textContent = location.href; });
+      setTimeout(() => { t.textContent = ''; }, 2000);
+    };
+    view.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowLeft') go(-1);
+      else if (e.key === 'ArrowRight') go(1);
+      else if (e.key === 'Tab') { // keep focus inside the viewer
+        const f = [...view.querySelectorAll('button, a[href]')].filter((el) => el.offsetParent !== null);
+        if (!f.length) return;
+        if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+      }
+    });
+  }
+  function show(i) {
+    idx = (i + list.length) % list.length;
+    const a = list[idx], file = a.dataset.file, img = a.querySelector('img');
+    const cap = a.closest('figure') && a.closest('figure').querySelector('figcaption');
+    const m = (data && data[file]) || {};
+    const st = view.querySelector('.mv-stage img');
+    st.src = img.currentSrc || img.src; st.alt = img.alt;
+    view.querySelector('.mv-count').textContent = list.length > 1 ? `${idx + 1} / ${list.length}` : '';
+    view.querySelector('.mv-title').innerHTML = cap ? cap.innerHTML : (m.description || file);
+    const desc = m.description && cap && cap.textContent.trim().length < 30 ? m.description : '';
+    view.querySelector('.mv-desc').innerHTML = desc; view.querySelector('.mv-desc').hidden = !desc;
+    const credit = [m.author && `By ${m.author}`, m.licence, m.w && `${m.w.toLocaleString('en-GB')} × ${m.h.toLocaleString('en-GB')} px, ${m.size}`].filter(Boolean).join(' · ');
+    view.querySelector('.mv-credit').innerHTML = credit; view.querySelector('.mv-credit').hidden = !credit;
+    view.querySelector('.mv-more').href = m.url || a.href;
+    const dl = view.querySelector('.mv-dl'); dl.href = img.src; dl.setAttribute('download', file);
+    view.querySelectorAll('.mv-nav').forEach((b) => { b.hidden = list.length < 2; });
+    history.replaceState(null, '', `${location.pathname}${location.search}#/media/File:${encodeURIComponent(file)}`);
+  }
+  function go(d) { show(idx + d); }
+  function open(a) {
+    if (!view) build();
+    list = links(); lastFocus = document.activeElement;
+    view.hidden = false; document.documentElement.classList.add('mv-open');
+    loadData().then(() => show(list.indexOf(a)));
+    show(list.indexOf(a));
+    view.querySelector('.mv-close').focus();
+  }
+  function close() {
+    if (!view || view.hidden) return;
+    if (document.fullscreenElement) document.exitFullscreen();
+    view.hidden = true; document.documentElement.classList.remove('mv-open');
+    history.replaceState(null, '', location.pathname + location.search);
+    if (lastFocus) lastFocus.focus();
+  }
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a.media-link');
+    if (!a) return;
+    if (a.closest('.eb-preview')) { e.preventDefault(); return; } // don't leave the editor
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+    if (!links().includes(a)) return;
+    e.preventDefault(); open(a);
+  });
+  const fromHash = () => {
+    const m = location.hash.match(/^#\/media\/File:(.+)$/);
+    if (!m) return;
+    const a = links().find((x) => x.dataset.file === decodeURIComponent(m[1]));
+    if (a) open(a);
+  };
+  fromHash();
+  window.addEventListener('hashchange', fromHash);
+})();
