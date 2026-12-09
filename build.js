@@ -17,7 +17,7 @@ const BASE = (process.env.BASE || '/').replace(/\/?$/, '/');
 const SITE_NAME = 'Encyclopædia Britannica';
 
 // ---------- helpers ----------
-const { createRenderer, esc, slugOf, keyOf } = require('./lib/render');
+const { createRenderer, esc, slugOf, keyOf, docDate } = require('./lib/render');
 const urlOf = (slug) => `${BASE}wiki/${encodeURI(slug)}/`;
 const rmrf = (p) => fs.rmSync(p, { recursive: true, force: true });
 const write = (file, html) => { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, html); };
@@ -49,14 +49,34 @@ const articles = fs.readdirSync(articleDir).filter((f) => f.endsWith('.md')).map
   return { file, ...data, body: content, slug: slugOf(data.title), categories: data.categories || [], redirects: data.redirects || [] };
 });
 
+for (const a of articles) a.url = urlOf(a.slug);
+
+// ---------- archive documents ----------
+const archiveDir = path.join(CONTENT, 'archive');
+const archiveUrl = (slug) => `${BASE}archive/${encodeURI(slug)}/`;
+const DOC_TYPES = { 'court-report': 'Law report', act: 'Act of Parliament', proclamation: 'Proclamation', debate: 'Parliamentary debate', letter: 'Letter', newspaper: 'Newspaper', treaty: 'Treaty', declaration: 'Declaration', speech: 'Speech', diary: 'Diary', pamphlet: 'Pamphlet', order: 'Order in Council', other: 'Document' };
+const siteData = readYaml(path.join(CONTENT, 'site.yml'));
+const rpPresent = String(siteData.rp_present || '1798-03-25');
+const isoDate = (d) => (d instanceof Date ? d.toISOString().slice(0, 10) : String(d || ''));
+const docs = fs.existsSync(archiveDir) ? fs.readdirSync(archiveDir).filter((f) => f.endsWith('.md')).map((f) => {
+  const file = path.join(archiveDir, f);
+  const { data, content } = matter(fs.readFileSync(file, 'utf8'));
+  if (!data.title) throw new Error(`archive/${f} has no title`);
+  const slug = slugOf(data.title);
+  const date = isoDate(data.date);
+  return { file, ...data, date, body: content, slug, url: archiveUrl(slug), archive: true, redirects: data.redirects || [], categories: [],
+    provisional: date && date.slice(0, 10) > rpPresent };
+}) : [];
+
 // title / redirect lookup
 const lookup = new Map();
+for (const d of docs) { lookup.set(keyOf(`Archive:${d.title}`), d); for (const r of d.redirects) lookup.set(keyOf(`Archive:${r}`), d); }
 for (const a of articles) {
   lookup.set(keyOf(a.title), a);
   for (const r of a.redirects) lookup.set(keyOf(r), a);
 }
 const wanted = new Map(); // missing title -> Set of articles linking to it
-const backlinks = new Map(); // slug -> Set of titles
+const backlinks = new Map(); // url -> Map(title -> page)
 
 // ---------- wiki markup (shared with the in-page editor) ----------
 const REPO = 'AManNamedRyan/ac-britannica';
@@ -67,7 +87,7 @@ const R = createRenderer({
   BASE, REPO,
   findArticle: (t) => lookup.get(keyOf(t)) || null,
   imageExists: (f) => fs.existsSync(path.join(CONTENT, 'images', f)),
-  onLink: (from, a) => { if (!backlinks.has(a.slug)) backlinks.set(a.slug, new Set()); backlinks.get(a.slug).add(from.title); },
+  onLink: (from, a) => { if (!backlinks.has(a.url)) backlinks.set(a.url, new Map()); backlinks.get(a.url).set(from.title, from); },
   onWanted: (from, t) => { if (!wanted.has(t)) wanted.set(t, new Set()); wanted.get(t).add(from.title); },
   onImage: (r) => { if (!imageRequests.some((x) => x.file === r.file && x.from === r.from)) imageRequests.push(r); },
 });
@@ -110,6 +130,7 @@ function page({ title, body, toc = [], description = '', bodyClass = '', searcha
       <input id="q" name="q" type="search" placeholder="Search the encyclopaedia" autocomplete="off">
     </form>
     <nav class="tools" aria-label="Site">
+      <a href="${BASE}archive/">Archive</a>
       <a href="${BASE}special/random/">Random article</a>
       <a href="${BASE}special/all/">All articles</a>
     </nav>
@@ -136,12 +157,13 @@ copyDir(path.join(CONTENT, 'images'), path.join(OUT, 'images'));
 
 const categories = new Map();
 const rendered = articles.map((a) => ({ a, ...renderArticle(a) }));
+const renderedDocs = docs.map((d) => ({ d, ...R.renderBody(d.body, d) }));
 for (const { a } of rendered) for (const c of a.categories) { if (!categories.has(c)) categories.set(c, []); categories.get(c).push(a); }
 const catUrl = (c) => `${BASE}category/${encodeURI(slugOf(c))}/`;
 
 for (const { a, html, toc } of rendered) {
   const edited = lastEdited(a.file, a.updated);
-  const links = backlinks.get(a.slug);
+  const links = backlinks.get(a.url);
   const body = `<article class="article" data-source="content/articles/${esc(path.basename(a.file))}" data-title="${esc(a.title)}" data-slug="${esc(a.slug)}">
   <div class="admin-only edit-top" data-pagefind-ignore></div>
   <h1 class="headword">${esc(a.display_title || a.title)}</h1>
@@ -163,9 +185,60 @@ for (const { a, html, toc } of rendered) {
   }
   if (links) {
     write(path.join(OUT, 'special', 'links', a.slug, 'index.html'), page({ title: `Pages that link to ${a.title}`,
-      body: `<article class="article"><h1 class="headword">Pages that link to “${esc(a.title)}”</h1><ul class="plain-list">${[...links].sort().map((t) => `<li>${linkTo(t)}</li>`).join('')}</ul></article>` }));
+      body: `<article class="article"><h1 class="headword">Pages that link to “${esc(a.title)}”</h1><ul class="plain-list">${[...links.values()].sort((x, y) => x.title.localeCompare(y.title)).map((p) => `<li><a href="${p.url}">${esc(p.title)}</a></li>`).join('')}</ul></article>` }));
   }
 }
+
+
+// ---------- the Archive ----------
+const typeLabel = (t) => DOC_TYPES[t] || DOC_TYPES.other;
+const docMetaRows = (d) => [
+  ['Type', typeLabel(d.type)],
+  ['Date', docDate(d.date)],
+  ['Court', d.court], ['Author', d.author], ['Recipient', d.recipient],
+  ['Citation', d.citation], ['Printed in', d.source], ['Reference', d.reference], ['Held by', d.held_by],
+  ['Transcribed by', d.transcribed_by],
+].filter(([, v]) => v);
+for (const { d, html } of renderedDocs) {
+  const cited = backlinks.get(d.url);
+  const citedList = cited ? [...cited.values()].sort((x, y) => x.title.localeCompare(y.title)) : [];
+  const heading = (d.heading || []).map((h) => `<p>${inline(h, d)}</p>`).join('');
+  const body = `<article class="article archive-doc" data-source="content/archive/${esc(path.basename(d.file))}" data-title="${esc(d.title)}" data-slug="${esc(d.slug)}">
+  <div class="admin-only edit-top" data-pagefind-ignore></div>
+  <p class="doc-crumb" data-pagefind-ignore><a href="${BASE}archive/">The Archive</a> › ${esc(typeLabel(d.type))}</p>
+  <h1 class="headword">${esc(d.display_title || d.title)}</h1>
+  <p class="tagline">${d.summary ? inline(d.summary, d) : `A primary source held in the Archive of the ${SITE_NAME}.`}</p>
+  ${d.provisional ? `<div class="notice provisional" data-pagefind-ignore><strong>Provisional.</strong> This document is dated after ${esc(docDate(rpPresent))}, the present day of the roleplay, so it describes events not yet played. It may change when the story reaches them.</div>` : ''}
+  <div class="doc-layout">
+    <aside class="doc-card" data-pagefind-ignore>
+      <table>${docMetaRows(d).map(([k, v]) => `<tr><th scope="row">${k}</th><td>${inline(String(v), d)}</td></tr>`).join('')}</table>
+      <h2 class="doc-card-h">Cited by</h2>
+      ${citedList.length ? `<ul>${citedList.map((p) => `<li><a href="${p.url}">${esc(p.title)}</a></li>`).join('')}</ul>` : '<p class="muted">Not yet cited by any article.</p>'}
+    </aside>
+    <div class="doc-paper type-${esc(d.type || 'other')}">
+      <div class="doc-tools" data-pagefind-ignore><button type="button" class="longs-toggle" aria-pressed="false">Show long ſ</button></div>
+      ${heading ? `<div class="doc-heading">${heading}</div>` : ''}
+      <h2 class="doc-title">${inline(d.doc_title || d.title, d)}</h2>
+      ${d.citation && d.type === 'court-report' ? `<p class="doc-citation">${esc(d.citation)}</p>` : ''}
+      <div class="article-body doc-body">${html}</div>
+      ${d.closing ? `<p class="doc-closing">${inline(d.closing, d)}</p>` : ''}
+    </div>
+  </div>
+  ${d.discord ? `<p class="lastmod" data-pagefind-ignore>Original transcription: <a href="${esc(d.discord)}" rel="noopener">Discord</a>.</p>` : ''}
+  <p class="lastmod" data-pagefind-ignore>This page was last edited on ${fmtDate(lastEdited(d.file))}.</p>
+</article>`;
+  write(path.join(OUT, 'archive', d.slug, 'index.html'), page({ title: d.title, body, description: d.summary || `${typeLabel(d.type)}, ${docDate(d.date)}`, searchable: true, bodyClass: 'page-archive' }));
+}
+const byType = new Map();
+for (const d of [...docs].sort((x, y) => String(x.date).localeCompare(String(y.date)))) { if (!byType.has(d.type)) byType.set(d.type, []); byType.get(d.type).push(d); }
+write(path.join(OUT, 'archive', 'index.html'), page({ title: 'The Archive', bodyClass: 'page-archive',
+  body: `<article class="article"><h1 class="headword">The Archive</h1>
+  <p class="tagline">Primary sources of the American Colonies and the Empire: Acts, proclamations, debates, judgments, letters and newspapers, transcribed in full.</p>
+  <div class="article-body"><p>${docs.length} document${docs.length === 1 ? '' : 's'}. Articles cite these documents in their footnotes, and each document lists the articles that cite it.</p>
+  ${[...byType.entries()].map(([t, list]) => `<h2>${esc(typeLabel(t))}s</h2><table class="wikitable archive-list"><thead><tr><th>Date</th><th>Document</th><th>Cited by</th></tr></thead><tbody>
+  ${list.map((d) => `<tr><td>${esc(docDate(d.date))}</td><td><a href="${d.url}"><i>${esc(d.title)}</i></a>${d.citation ? `<br><small>${esc(d.citation)}</small>` : ''}${d.provisional ? ' <span class="badge">provisional</span>' : ''}</td><td>${(backlinks.get(d.url) || new Map()).size}</td></tr>`).join('')}
+  </tbody></table>`).join('')}
+  </div></article>` }));
 
 // categories
 for (const [c, list] of categories) {
@@ -279,7 +352,8 @@ var a=${JSON.stringify(articles.map((a) => urlOf(a.slug)))};location.replace(a[M
 
 // data for the in-page editor, and the editor itself
 write(path.join(OUT, 'data', 'manifest.json'), JSON.stringify({
-  articles: articles.map((a) => ({ title: a.title, slug: a.slug, redirects: a.redirects })),
+  articles: [...articles.map((a) => ({ title: a.title, slug: a.slug, url: a.url, redirects: a.redirects })),
+    ...docs.map((d) => ({ title: `Archive:${d.title}`, slug: d.slug, url: d.url, redirects: d.redirects.map((r) => `Archive:${r}`), type: d.type, citation: d.citation, date: d.date, author: d.author, recipient: d.recipient, source: d.source }))],
   images: fs.existsSync(path.join(CONTENT, 'images')) ? fs.readdirSync(path.join(CONTENT, 'images')).filter((f) => !f.startsWith('.')) : [],
 }));
 require('esbuild').buildSync({ entryPoints: [path.join(ROOT, 'editor', 'editor.js')], bundle: true, minify: true, format: 'iife', target: 'es2020', outfile: path.join(OUT, 'assets', 'editor.js'), logLevel: 'warning' });

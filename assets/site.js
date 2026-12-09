@@ -83,6 +83,48 @@
       '<p class="otd-date">' + label(key) + '</p><ul>' + list.map(function (e) { return '<li>' + e + '</li>'; }).join('') + '</ul>';
   }
 
+  // Footnote previews: hovering or focusing a reference shows its note
+  var tip = null;
+  var hideTip = function () { if (tip) { tip.remove(); tip = null; } };
+  var showTip = function (a) {
+    var id = decodeURIComponent((a.getAttribute('href') || '').slice(1));
+    var li = id && document.getElementById(id);
+    if (!li) return;
+    hideTip();
+    tip = document.createElement('div'); tip.className = 'fn-tip'; tip.setAttribute('role', 'tooltip');
+    tip.innerHTML = li.innerHTML;
+    tip.querySelectorAll('.footnote-backref').forEach(function (b) { b.remove(); });
+    document.body.appendChild(tip);
+    var r = a.getBoundingClientRect();
+    var left = Math.min(window.scrollX + r.left, window.scrollX + document.documentElement.clientWidth - tip.offsetWidth - 12);
+    tip.style.left = Math.max(8, left) + 'px'; tip.style.top = (window.scrollY + r.bottom + 6) + 'px';
+  };
+  document.querySelectorAll('.footnote-ref a').forEach(function (a) {
+    a.addEventListener('mouseenter', function () { showTip(a); });
+    a.addEventListener('focus', function () { showTip(a); });
+    a.addEventListener('mouseleave', hideTip);
+    a.addEventListener('blur', hideTip);
+  });
+
+  // Archive documents: optional long s, as printed before about 1800
+  var longs = document.querySelector('.longs-toggle');
+  if (longs) {
+    var body = document.querySelector('.doc-body');
+    var nodes = [];
+    var walk = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+    while (walk.nextNode()) nodes.push({ n: walk.currentNode, t: walk.currentNode.nodeValue });
+    var toLong = function (t) { return t.replace(/s(?=[a-z])/g, function (m, i, str) { var next = str[i + 1], prev = str[i - 1]; return (next === 'f' || next === 'b' || next === 'k' || prev === 'f') ? 's' : '\u017f'; }); };
+    var apply = function (on) {
+      nodes.forEach(function (x) { x.n.nodeValue = on ? toLong(x.t) : x.t; });
+      longs.setAttribute('aria-pressed', on ? 'true' : 'false');
+      longs.textContent = on ? 'Modern s' : 'Show long \u017f';
+      try { on ? localStorage.setItem('eb-longs', '1') : localStorage.removeItem('eb-longs'); } catch (e) {}
+    };
+    var saved = false; try { saved = localStorage.getItem('eb-longs') === '1'; } catch (e) {}
+    if (saved) apply(true);
+    longs.addEventListener('click', function () { apply(longs.getAttribute('aria-pressed') !== 'true'); });
+  }
+
   // Search page: Pagefind UI, prefilled from ?q=
   var results = document.getElementById('search-results');
   if (results) {

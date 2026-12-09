@@ -45,6 +45,15 @@ Values accept Markdown, `[[links]]` and `<br>`.
 - **In-page editor** (`editor/editor.js`, bundled by `build.js` with esbuild): when editor tools are on, headings get [edit] links that open a split editor with a live preview, rendered by the same `lib/render.js` as the build. It saves through the GitHub contents API using Ryan's fine-grained token, which is kept in his browser's localStorage only. Image placeholders become drop zones. Keep `lib/render.js` free of Node-only APIs so it bundles for the browser. Rendered headings carry `data-section="n"` matching `splitSections()`.
 - Ryan turns on editor tools at `/special/admin/`. They're remembered per browser and show the edit links and prompts. He edits through GitHub's web editor and uploads images through GitHub's upload page.
 
+### The Archive (primary sources)
+- `content/archive/<Title>.md` holds one source document, published at `/archive/<Title_with_underscores>/` in period typesetting: Caslon on a paper panel, a drop cap, and an optional long-ſ switch.
+- Front matter:
+  - `title`, `type` (one of `court-report`, `act`, `proclamation`, `debate`, `letter`, `newspaper`, `treaty`, `declaration`, `speech`, `diary`, `pamphlet`, `order`, `other`) and `date` (quoted, `"1794"` or `"1794-02-04"`)
+  - optional: `court`, `author`, `recipient`, `citation`, `source`, `reference`, `held_by`, `transcribed_by`, `discord` (link to the original post), `summary`, `heading` (a list of small-caps lines above the title, e.g. a regnal year), `doc_title` and `closing` (e.g. "Le Roy le veult.")
+- Link to a document with `[[Archive:Title]]`. Cite it in a footnote with `{{cite doc|Title|p. 3|quote=…}}`, which prints a period-style citation for its type and links to it. Every document lists the articles that cite it under "Cited by".
+- `content/site.yml` sets `rp_present`, the roleplay's current date. Documents dated after it are marked **provisional**. Update `rp_present` at every RP sync.
+- Transcribe faithfully. Correct only obvious typing slips, and keep period spelling.
+
 ## House style
 - Written like a modern, high-quality Wikipedia article, from an in-universe present day (2026) unless the article is explicitly period-bound. The tone is neutral, analytical and historical: no editorialising, no loaded words ("ostensibly", "moral zeal"), and attributed opinion only.
 - Use British English and in-universe terms throughout (colonies, Governor-General, Lords Proprietor, Royal Assent, Unity Day, Georgetown, D.V. and so on). The terminology table in the World Bible is the reference.

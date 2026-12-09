@@ -312,3 +312,52 @@ html.admin .edit-top { display: flex !important; }
 .eb-yaml .infobox { float: none; margin: 0 0 1rem; }
 .eb-sheet { display: flex; flex-direction: column; }
 .eb-panes { flex: 1 1 auto; }
+
+/* ---------- the Archive ---------- */
+:root { --paper: #f7f2e6; --paper-edge: #e4dac4; --paper-ink: #24201a; }
+@media (prefers-color-scheme: dark) { :root { --paper: #24211b; --paper-edge: #3a352b; --paper-ink: #e9e2d2; } }
+.doc-crumb { font: 600 .85rem var(--sans); color: var(--muted); margin: 0 0 .3rem; }
+.notice.provisional { border-left-color: var(--link-new); }
+.doc-layout { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 2rem; align-items: start; margin-top: 1.2rem; }
+.doc-card { order: 2; position: sticky; top: 1rem; border: 1px solid var(--rule); border-top: 3px solid var(--binding); background: var(--panel); padding: .7rem .8rem; font: 400 .84rem/1.45 var(--sans); }
+.doc-card table { width: 100%; border-collapse: collapse; }
+.doc-card th { text-align: left; vertical-align: top; font-weight: 600; padding: .2rem .5rem .2rem 0; width: 38%; }
+.doc-card td { padding: .2rem 0; }
+.doc-card tr + tr > * { border-top: 1px solid color-mix(in srgb, var(--rule) 55%, transparent); }
+.doc-card-h { font: 600 .84rem var(--sans); margin: .9rem 0 .3rem; padding-top: .6rem; border-top: 1px solid var(--rule); }
+.doc-card ul { margin: 0; padding-left: 1rem; }
+.doc-paper {
+  order: 1; background: var(--paper); color: var(--paper-ink); border: 1px solid var(--paper-edge);
+  box-shadow: 0 1px 0 var(--paper-edge), 0 6px 18px -12px rgba(60, 40, 10, .35);
+  padding: 2.2rem clamp(1.2rem, 5vw, 3.4rem) 2.6rem; max-width: 46rem;
+  font: 400 1.04rem/1.62 var(--caslon); font-variant-numeric: oldstyle-nums; font-feature-settings: "liga", "dlig";
+}
+.doc-tools { text-align: right; margin: -1.2rem -1.6rem .8rem 0; }
+.doc-tools button { font: 600 .75rem var(--sans); background: none; border: 1px solid var(--paper-edge); color: var(--muted); border-radius: 3px; padding: .15rem .5rem; cursor: pointer; }
+.doc-tools button[aria-pressed="true"] { background: var(--paper-edge); color: var(--paper-ink); }
+.doc-heading { text-align: center; font-variant: small-caps; letter-spacing: .04em; margin-bottom: .6rem; }
+.doc-heading p { margin: 0; }
+.doc-title { font: italic 400 1.7rem/1.2 var(--caslon); text-align: center; margin: .2rem 0 .3rem; border: 0; }
+.doc-citation { text-align: center; font-variant: small-caps; letter-spacing: .05em; margin: 0 0 1.4rem; }
+.doc-citation::before, .doc-citation::after { content: "—"; margin: 0 .5em; color: var(--muted); }
+.doc-body { text-align: justify; hyphens: auto; }
+.doc-body p { margin: 0; }
+.doc-body p + p { text-indent: 1.6em; }
+.doc-body > p:first-child:not(:has(> strong:only-child))::first-letter,
+.doc-body > p:first-child:has(> strong:only-child) + p::first-letter { float: left; font: 400 3.4em/.82 var(--display); padding: .06em .08em 0 0; }
+/* a paragraph that is only a bold line (e.g. "BY THE COURT") reads as a centred heading */
+.doc-body p:has(> strong:only-child) { text-align: center; text-indent: 0; margin: .4rem 0 .5rem; }
+.doc-body p:has(> strong:only-child) + p { text-indent: 0; }
+.doc-body ol, .doc-body ul { margin: .5rem 0 .6rem; }
+.doc-body h2, .doc-body h3 { font: 400 1.05rem var(--caslon); font-variant: small-caps; letter-spacing: .05em; text-align: center; border: 0; margin: 1.4rem 0 .5rem; }
+.doc-body strong { font-weight: 400; font-variant: small-caps; letter-spacing: .03em; }
+.doc-closing { text-align: right; font-style: italic; margin-top: 1.4rem; }
+.archive-list td:first-child { white-space: nowrap; }
+@media (max-width: 900px) {
+  .doc-layout { grid-template-columns: 1fr; }
+  .doc-card { order: 2; position: static; }
+}
+
+/* footnote hover previews */
+.fn-tip { position: absolute; z-index: 40; max-width: min(26rem, 90vw); background: var(--page); color: var(--ink); border: 1px solid var(--rule); border-top: 3px solid var(--binding); box-shadow: 0 8px 24px rgba(0,0,0,.18); padding: .55rem .75rem; font: 400 .88rem/1.45 var(--sans); }
+.fn-tip p { margin: 0; }
