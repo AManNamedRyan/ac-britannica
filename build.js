@@ -115,7 +115,7 @@ function page({ title, body, toc = [], description = '', bodyClass = '', searcha
 <link rel="icon" href="${BASE}assets/crest.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${BASE}assets/fonts.css">
 <link rel="stylesheet" href="${BASE}assets/style.css">
-<script>window.EB_BASE=${JSON.stringify(BASE)};try{if(localStorage.getItem('eb-admin')==='1')document.documentElement.classList.add('admin')}catch(e){}</script>
+<script>window.EB_BASE=${JSON.stringify(BASE)};try{if(localStorage.getItem('eb-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}try{if(localStorage.getItem('eb-admin')==='1')document.documentElement.classList.add('admin')}catch(e){}</script>
 </head>
 <body class="${bodyClass}" id="top">
 <a class="skip" href="#content">Skip to article</a>
@@ -133,6 +133,7 @@ function page({ title, body, toc = [], description = '', bodyClass = '', searcha
       <a href="${BASE}archive/">Archive</a>
       <a href="${BASE}special/random/">Random article</a>
       <a href="${BASE}special/all/">All articles</a>
+      <button type="button" class="theme-toggle" aria-pressed="false" title="Switch between light and dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>Dark</span></button>
     </nav>
   </div>
 </header>
