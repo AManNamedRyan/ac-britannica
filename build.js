@@ -54,7 +54,7 @@ for (const a of articles) a.url = urlOf(a.slug);
 // ---------- archive documents ----------
 const archiveDir = path.join(CONTENT, 'archive');
 const archiveUrl = (slug) => `${BASE}archive/${encodeURI(slug)}/`;
-const DOC_TYPES = { 'court-report': 'Law report', act: 'Act of Parliament', proclamation: 'Proclamation', debate: 'Parliamentary debate', letter: 'Letter', newspaper: 'Newspaper', treaty: 'Treaty', declaration: 'Declaration', speech: 'Speech', diary: 'Diary', pamphlet: 'Pamphlet', order: 'Order in Council', other: 'Document' };
+const DOC_TYPES = { 'court-report': 'Law report', act: 'Act of Parliament', proclamation: 'Proclamation', debate: 'Parliamentary debate', letter: 'Letter', newspaper: 'Newspaper', treaty: 'Treaty', declaration: 'Declaration', speech: 'Speech', diary: 'Diary', pamphlet: 'Pamphlet', book: 'Book', order: 'Order in Council', other: 'Document' };
 const siteData = readYaml(path.join(CONTENT, 'site.yml'));
 const rpPresent = String(siteData.rp_present || '1798-03-25');
 const isoDate = (d) => (d instanceof Date ? d.toISOString().slice(0, 10) : String(d || ''));

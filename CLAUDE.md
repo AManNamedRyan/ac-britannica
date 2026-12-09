@@ -48,7 +48,7 @@ Values accept Markdown, `[[links]]` and `<br>`.
 ### The Archive (primary sources)
 - `content/archive/<Title>.md` holds one source document, published at `/archive/<Title_with_underscores>/` in period typesetting: Caslon on a paper panel, a drop cap, and an optional long-ſ switch.
 - Front matter:
-  - `title`, `type` (one of `court-report`, `act`, `proclamation`, `debate`, `letter`, `newspaper`, `treaty`, `declaration`, `speech`, `diary`, `pamphlet`, `order`, `other`) and `date` (quoted, `"1794"` or `"1794-02-04"`)
+  - `title`, `type` (one of `court-report`, `act`, `proclamation`, `debate`, `letter`, `newspaper`, `treaty`, `declaration`, `speech`, `diary`, `pamphlet`, `book`, `order`, `other`) and `date` (quoted, `"1794"` or `"1794-02-04"`)
   - optional: `court`, `author`, `recipient`, `citation`, `source`, `reference`, `held_by`, `transcribed_by`, `discord` (link to the original post), `summary`, `heading` (a list of small-caps lines above the title, e.g. a regnal year), `doc_title` and `closing` (e.g. "Le Roy le veult.")
 - Link to a document with `[[Archive:Title]]`. Cite it in a footnote with `{{cite doc|Title|p. 3|quote=…}}`, which prints a period-style citation for its type and links to it. Every document lists the articles that cite it under "Cited by".
 - `content/site.yml` sets `rp_present`, the roleplay's current date. Documents dated after it are marked **provisional**. Update `rp_present` at every RP sync.
