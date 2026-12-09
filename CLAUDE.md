@@ -49,6 +49,8 @@ Values accept Markdown, `[[links]]` and `<br>`.
 - Written like a modern, high-quality Wikipedia article, from an in-universe present day (2026) unless the article is explicitly period-bound. The tone is neutral, analytical and historical: no editorialising, no loaded words ("ostensibly", "moral zeal"), and attributed opinion only.
 - Use British English and in-universe terms throughout (colonies, Governor-General, Lords Proprietor, Royal Assent, Unity Day, Georgetown, D.V. and so on). The terminology table in the World Bible is the reference.
 - About 75% of the history is real US and British history, "anglified", and 25% is alternate. Mirror the structure of the matching real Wikipedia article and rewrite its content for AC World.
+- **Length:** each section is at least as long as the matching real Wikipedia section, and may be longer. Never shorter.
+- **Footnotes:** every section gets realistic footnotes. Cite primary sources in period bibliographic style, as printed at the time (e.g. *Journal of the Proceedings of the Constitutional Convention* (Philadelphia: Printed by Dunlap & Claypoole, 1787), p. 14). Cite modern in-universe scholarship in Wikipedia's modern style (Author, *Title* (Place: Publisher, Year), pp.). Fictional authors and works are fine. Never attribute alternate-history claims to real modern authors or works.
 - Big articles are written **section by section with Ryan**. Draft one section, get his notes, revise, then move on. Leave unfinished sections as `{{drafting|…}}`.
 - Infobox figures that Ryan has set (population, GDP, office-holders) stay as he set them unless he changes them.
 
