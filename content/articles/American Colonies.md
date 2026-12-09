@@ -117,7 +117,7 @@ In the arid South-west, the [[Ancestral Puebloans]] built multi-storey masonry g
 
 Estimates of the Indigenous population of the territory now forming the American Colonies at the time of European contact vary widely, from fewer than two million to more than fifteen million, and remain among the most disputed questions in the field.^[Lionel Garside, "The Numbers Question: Estimating North America's Population in 1500", *Colonial Historical Review* 58 (2019), pp. 201–33.] It is generally agreed that numbers fell steeply over the following two centuries. The chief cause was epidemics of smallpox, measles, influenza and other diseases of the Old World, to which Indigenous peoples had no acquired immunity, compounded by warfare, displacement and enslavement.^[Garside, "The Numbers Question", pp. 220–31; Whitcombe, *Before the Colonies*, pp. 301–25.] Epidemics often ran ahead of European settlement itself. The Massachusett and Wampanoag peoples of coastal New England, for example, lost a large share of their population in an epidemic of 1616–1619, shortly before the [[Plymouth Colony|Plymouth]] settlers arrived in 1620.^[Helen Thornbury, *Before Plymouth: The Peoples of Coastal New England, 1500–1620* (Boston: Massachusetts Historical Society, 2012), pp. 144–59.]
 
-### Colonial era (1607–1765)
+### Early colonial era (1607–1765)
 
 {{drafting}}
 
