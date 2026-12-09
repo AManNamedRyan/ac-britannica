@@ -411,3 +411,6 @@ html.mv-open { overflow: hidden; }
 .gallery a { display: block; border: 1px solid var(--rule); background: var(--panel); padding: .5rem; height: 100%; }
 .gallery img { display: block; width: 100%; height: 140px; object-fit: contain; }
 .gallery span { display: block; font: 400 .8rem var(--sans); color: var(--muted); margin-top: .35rem; word-break: break-all; }
+.doc-paper td, .doc-paper th { text-align: left; hyphens: manual; vertical-align: top; }
+.doc-paper table { margin: 1rem 0; border-collapse: collapse; }
+.doc-paper td { padding: .2rem .9rem .2rem 0; }
