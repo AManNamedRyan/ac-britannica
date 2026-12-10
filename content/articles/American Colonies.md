@@ -98,6 +98,7 @@ The name *America* itself derives from the Latinised forename of the Italian nav
 ### Indigenous peoples
 
 {{main|Indigenous peoples of the American Colonies}}
+{{see also|Cahokia|Haudenosaunee Confederacy}}
 
 {{image request|file=cahokia-c1150.jpg|side=right|aspect=4:3 landscape|caption=A reconstruction of [[Cahokia]] at its height, about 1150, with Monks Mound at the centre (Cahokia Mounds Colonial Historic Site)|prompt=Detailed archaeological reconstruction painting in the naturalistic style of a museum diorama illustration (gouache and oil), showing the Mississippian city of Cahokia around 1150 AD from a high viewpoint to the south-west in late-afternoon light. In the centre is the huge four-terraced earthen platform mound, Monks Mound, with a large rectangular thatched-roof timber temple on its flat summit. In front of it lies a vast level grand plaza with a tall wooden pole, surrounded by smaller flat-topped and conical earthen mounds. A tall log palisade with regular bastions encloses the central precinct. Beyond it spread hundreds of rectangular wattle-and-daub houses with steep thatched roofs among maize fields, creeks and ponds of the wide Mississippi floodplain, with low wooded bluffs on the horizon. Many small figures of Mississippian people in deerskin and woven-fibre clothing go about daily life: carrying baskets, playing the stone-disc game chunkey on the plaza, tending fires, with thin wisps of cooking smoke. Warm golden light and soft atmospheric haze, in an earthy palette of ochre, maize green, clay red and brown. Horizontal 4:3 composition. No text or labels, no modern objects, no Europeans, no horses, no tipis, no feathered war bonnets.}}
 
@@ -120,6 +121,7 @@ Estimates of the Indigenous population of the territory now forming the American
 ### Early colonial era (1607–1765)
 
 {{main|Early colonial history of the American Colonies}}
+{{see also|Thirteen Colonies|Seven Years' War}}
 
 {{image request|file=james-fort-1614.jpg|side=right|aspect=4:3 landscape|caption=James Fort at [[Jamestown, Virginia|Jamestown]] as it may have appeared about 1614, painted by [[Sidney E. King]] for the settlement's 350th anniversary in 1957|prompt=Detailed historical reconstruction painting in oils, in the documentary style of a 20th-century museum illustration, showing James Fort on the James River in Virginia around 1614, seen from a slightly raised viewpoint over the water on a hazy summer morning. A triangular palisade of tall split-log timbers with round bulwarks at each corner, mounting a few small iron cannon, encloses a cluster of timber-framed houses with wattle-and-daub walls and thatched or clapboard roofs, a small wooden church with a simple bell frame, a storehouse and a guardhouse. Outside the walls are newly cleared fields of tobacco and maize with tree stumps still standing, and the dense green Virginia woodland beyond. Two small square-rigged ships of the period lie at anchor in the broad brown river, with a rowing boat ferrying barrels to a rough wooden landing. Small figures of English colonists in early-17th-century dress (doublets, breeches, wide-brimmed hats, a few in morion helmets and buff coats) work in the fields and on the landing. In the middle distance two Powhatan men in deerskin mantles stand beside a dugout canoe, trading with a colonist. Soft natural light, a muted earthy palette of greens, browns and river grey, with painterly brushwork. Horizontal 4:3 composition. No text or lettering, no modern objects, no Union flag of later design, no stars-and-stripes flags.}}
 
@@ -143,7 +145,8 @@ Victory left Great Britain with a greatly enlarged empire and a national debt th
 
 ### Rebellion and restoration (1765–1789)
 
-{{main|American War of Rebellion|Confederation period|Constitutional Convention (1787)}}
+{{main|History of the American Colonies (1765–1789)}}
+{{see also|American War of Rebellion|Confederation period|Constitutional Convention (1787)}}
 
 {{image request|file=surrender-yorktown-1783.jpg|side=right|aspect=3:2 landscape|caption=*The Surrender of General Washington* by [[John Trumbull]] (1820), depicting the surrender at Yorktown on 15 September 1783|prompt=Grand-manner history painting in oils in the style of John Trumbull and Benjamin West, late 18th century: the surrender of the rebel commander General George Washington to the British general Lord Cornwallis at Yorktown, Virginia, on a hazy late-summer morning in September 1783. In the centre of a broad open field, Washington, a tall, grave man of about fifty with powdered grey hair tied back, in a worn and faded dark blue coat with buff facings, bare-headed, holds out his sword hilt-first. Cornwallis, a heavy-set British general in his fifties in a scarlet coat with dark blue facings, gold lace and a cocked hat, stands with British officers in scarlet and white and a few dark-green-coated Loyalist officers. To the left, ranks of exhausted rebel soldiers in ragged blue, brown and hunting-shirt clothing lay down their muskets in a pile; to the right, long lines of British infantry in red coats stand at attention with bayonets fixed. In the background, earthwork redoubts, smoke from distant fires, the York River with British warships at anchor, and the small brick town of Yorktown. Regimental colours are furled and cased, showing no designs. Warm, dignified light, muted palette of scarlet, faded blue, buff, earth browns and sky blue, visible brushwork and slight varnish yellowing. Horizontal 3:2 composition. No text, no lettering, no visible flag designs, no stars-and-stripes flags, no modern objects.}}
 
@@ -171,7 +174,8 @@ The [[Constitutional Convention (1787)|Constitutional Convention]] opened at Phi
 
 ### The early Dominion (1789–1815)
 
-{{main|First Sawyer viceroyalty|Louisiana Acquisition|Rising of 1812}}
+{{main|History of the American Colonies (1789–1815)}}
+{{see also|First Sawyer viceroyalty|Louisiana Acquisition|Rising of 1812}}
 
 {{image request|file=sawyer-lansdowne-portrait.jpg|side=right|aspect=3:4 portrait|caption=*Sir Ryan R. Sawyer* (the Lansdowne portrait) by [[Gilbert Stuart]] (1796). A full-length replica of the portrait was saved from the Governor-General's House by Lady Dolley Sawyer in 1814|prompt=Full-length state portrait in oils in the style of Gilbert Stuart's Lansdowne portrait of 1796: George Washington at about sixty-four, tall and dignified, with powdered grey hair tied back, a long straight nose, firm closed mouth, strong jaw and pale blue-grey eyes, standing in a formal oratorical pose with his right arm extended, palm open, his left hand resting on the hilt of a dress sword. He wears a plain black velvet suit with knee breeches, white lace jabot and cuffs, black silk stockings and buckled shoes, with the blue sash and star of a knightly order across his chest. Beside him a table covered with a red cloth holds an inkstand, a quill, papers and books; a classical column and swept-back crimson drapery fill the background, with a glimpse of stormy sky and a rainbow beyond. Soft, luminous Stuart flesh tones, loose confident brushwork, warm reds and golds against deep shadow. 3:4 portrait. No text, no flags, no modern objects.}}
 
@@ -205,7 +209,8 @@ The burning of the capital marked the high point of the rising. Napoleon's abdic
 
 ### Expansion and sectional crisis (1815–1860)
 
-{{main|Clarkham Compromise|Nullification Crisis|Mexican–American War|South Insurrection}}
+{{main|History of the American Colonies (1815–1860)}}
+{{see also|Clarkham Compromise|Nullification Crisis|Mexican–American War|Slavery in the American Colonies}}
 
 The end of the Rising of 1812 and the general peace that followed Waterloo opened a period of political calm later called the Era of Good Feeling. [[Ryan R. Sawyer (5)]], who succeeded Sawyer (4) as Governor-General in 1817, governed with a broad majority in Parliament; the Federalists, whose New England leaders had met at Hartford in the winter of 1814–1815 to protest that their colonies were bearing the cost of suppressing a rising in the West, were discredited as a sectional party, ceased to contest Advisories after 1816 and dissolved as a national party within a few years.^[Edith Gorringe, *The Era of Good Feeling: The American Colonies after the Rising, 1815–1825* (Charlottesville: University of Virginia Press, 2011), pp. 1–36.] [[Henry Clay]] of Kentucky, Prime Minister for most of the period between 1815 and 1825, promoted what he called the "Imperial System": a protective tariff, a second national bank and federal spending on roads and canals, to bind the western colonies to the eastern seaboard and the Dominion to the wider Empire. By the Treaty of Madrid of 1819, negotiated in London with the assistance of the Secretary of Foreign Affairs, [[Rain M. Thompson (6)]], Spain returned East and West Florida to the Crown in settlement of its debts and its claims in the Gulf, and the territory was placed under the administration of the Dominion as [[British Florida]].^[Gorringe, *The Era of Good Feeling*, pp. 88–120.] In his Throne Speech of 2 December 1823, prepared in concert with the British Foreign Secretary, George Canning, Sawyer declared that the American continents were "henceforth not to be considered as subjects for future colonisation by any European power other than the Crown of Great Britain", and that European interference with the newly independent states of Spanish America would be treated as hostile to the Crown and the Dominion.^[{{cite doc|Sawyer Doctrine|quote=henceforth not to be considered as subjects for future colonisation by any European power other than the Crown of Great Britain}}] The [[Sawyer Doctrine]], enforced in practice by the Royal Navy, kept the continental powers out of the hemisphere, but its reservation in favour of Britain was widely read in Latin America as a claim to imperial primacy, and historians have traced to it the deep suspicion of the American Colonies as an agent of British empire that shaped the Dominion's relations with its southern neighbours for the rest of the century.^[Ricardo Valdés Ortega, *El brazo del Imperio: Hispanoamérica y las Colonias Americanas, 1823–1898* (Mexico City: El Colegio de México, 2005), pp. 17–64; Gorringe, *The Era of Good Feeling*, pp. 201–38.]
 
@@ -233,7 +238,8 @@ In March 1857 the Supreme Court of the American Colonies, under Chief Justice [[
 
 ### War of Insurrection and Reconstruction (1860–1877)
 
-{{main|War of Insurrection|Uniquity Recognition|Reconstruction era}}
+{{main|History of the American Colonies (1860–1877)}}
+{{see also|War of Insurrection|Uniquity Recognition|Reconstruction era}}
 
 South Carolina's convention adopted an Ordinance of Separation on 20 December 1860 and, four days later, a declaration of its causes. The declaration traced a line from the rebels of 1776 through the Resolutions of 1798 to the nullifiers of 1833, and named as its grievances the Imperial Act of 1833, the disallowance of the Fugitive Slave Act, the Privy Council's judgment in *Scott v. Sandford* and the advice of a Governor-General pledged to enforce the law of the Empire.^[{{cite doc|Declaration of the Causes of Separation of South Carolina|quote=Nor can they look to the Crown for redress}}] By February 1861 six more colonies of the Deep South, New Thames, British Florida, Alabama, Georgia, [[New Wellington]] and Texas, had followed, and their delegates met at Montgomery, Alabama, to form the [[Confederate States of America]], an independent republic that renounced both the Dominion and the Crown. Its president, [[Sawyer Davis]] of New Thames, had been named by his family after Ryan R. Sawyer (3), a choice later historians have read as evidence of the lingering sympathy for the rebels of 1776 among the planter class of the South-west.^[Malcolm Desrosiers, *The Second Rebellion: The Confederate Cause and the Memory of 1776* (Chapel Hill: University of North Carolina Press, 2015), pp. 1–48; Wynn, *For Crown and Constitution*, pp. 319–44.] Rain M. Thompson (16) was sworn in at Georgetown on 4 March 1861, declaring in his investiture speech that the Dominion was "perpetual" and that he would "hold, occupy and possess" the property of the Crown. On 12 April 1861 Confederate batteries bombarded [[Fort Cornwallis]] in Charleston harbour, which surrendered the next day. Thompson called for 75,000 volunteers, and Virginia, Arkwood, North Carolina and Tennessee joined the Confederacy, which moved its capital to Richmond.^[*Journal of the House of Commons of the American Colonies*, 37th Parliament, 1st Session (Georgetown: Government Printing Office, 1861), pp. 1–14; Gordon Ashcombe, *A House Dividing: The American Colonies, 1850–1860* (Oxford: Clarendon Press, 2001), pp. 401–36.]
 
@@ -261,9 +267,13 @@ Economic growth resumed rapidly after the war. The [[Imperial Pacific Railway]],
 
 ### The Gilded Age (1877–1898)
 
+{{main|History of the American Colonies (1877–1898)}}
+
 {{drafting}}
 
 ### The imperial Dominion (1898–1914)
+
+{{main|History of the American Colonies (1898–1914)}}
 
 {{drafting}}
 
