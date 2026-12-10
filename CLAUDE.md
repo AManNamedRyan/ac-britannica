@@ -36,6 +36,7 @@ Values accept Markdown, `[[links]]` and `<br>`.
 - `[[Title]]`, `[[Title|label]]`, `[[Title#Section|label]]`. A link to an article that doesn't exist yet turns red and is listed on `/special/wanted/`.
 - Footnotes: inline `text^[Source.]` (what the editor's Footnote button inserts) or `text[^key]` … `[^key]: Source.` They are gathered where `{{reflist}}` appears.
 - Templates on their own line: `{{main|A|B}}`, `{{see also|A}}`, `{{further|A}}`, `{{hatnote|text}}`, `{{drafting}}` or `{{drafting|what the section will cover}}`, `{{image|file.png|caption|right/left/center}}`, `{{quote|text|attribution}}`, `{{clear}}`.
+- `{{provisional}}` on its own line marks where an article passes the roleplay's present day (`rp_present` in `content/site.yml`); everything after it is provisional.
 - Inline templates: `{{cn}}` (citation needed), `{{lang|la|E pluribus unum}}`.
 
 ### Images and image requests
