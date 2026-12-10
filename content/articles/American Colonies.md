@@ -259,7 +259,11 @@ Reconstruction of the defeated South was dominated by a struggle between Sawyer 
 
 Economic growth resumed rapidly after the war. The [[Imperial Pacific Railway]], begun in 1858 with capital raised in London under an imperial guarantee and pushed forward during the war as a military necessity, was completed at Promontory Summit in the Utah Territory on 10 May 1866; a second transcontinental line, the Northern Imperial, reached Puget Sound in 1873 with a connection to British Columbia, and by 1877 the Dominion had some 90,000 miles of railway.^[Arthur Stannard, *Iron Roads: Railways and the Making of the American Colonies, 1828–1880* (New Haven: Yale University Press, 2014), pp. 201–88.] The Homestead Act of 1862 offered 160 acres of Crown land in the territories to any settler who would farm it for five years, and the western territories filled rapidly, at the expense of the Plains nations, whose wars against the army continued through the 1870s.^[Stannard, *Iron Roads*, pp. 289–331.] Reconstruction ended with the disputed Advisory of 1876, in which both the Conservative [[Rain M. Thompson (19)]] and the Labour candidate, Samuel Tilden, claimed the votes of three Southern colonies. Under the Compromise of 1877 Thompson (19) was advised as Governor-General and the remaining troops were withdrawn from the South. White "Redeemer" governments regained control of the former Confederate colonies and began to strip Black subjects of the vote and impose segregation. With disallowance abolished by the Uniquity Recognition, London did not intervene, and the appeal to the Privy Council became the only imperial check on the new order.^[Okonkwo-Hart, *Free Subjects*, pp. 301–58; Rokeby, *The Senior Dominion*, pp. 103–40.]
 
-### Industrialisation and imperial power (1877–1914)
+### The Gilded Age (1877–1898)
+
+{{drafting}}
+
+### The imperial Dominion (1898–1914)
 
 {{drafting}}
 
