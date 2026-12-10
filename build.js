@@ -55,8 +55,6 @@ for (const a of articles) a.url = urlOf(a.slug);
 const archiveDir = path.join(CONTENT, 'archive');
 const archiveUrl = (slug) => `${BASE}archive/${encodeURI(slug)}/`;
 const DOC_TYPES = { 'court-report': 'Law report', act: 'Act of Parliament', proclamation: 'Proclamation', debate: 'Parliamentary debate', letter: 'Letter', newspaper: 'Newspaper', treaty: 'Treaty', declaration: 'Declaration', speech: 'Speech', diary: 'Diary', pamphlet: 'Pamphlet', book: 'Book', order: 'Order in Council', other: 'Document' };
-const siteData = readYaml(path.join(CONTENT, 'site.yml'));
-const rpPresent = String(siteData.rp_present || '1798-03-25');
 const isoDate = (d) => (d instanceof Date ? d.toISOString().slice(0, 10) : String(d || ''));
 const docs = fs.existsSync(archiveDir) ? fs.readdirSync(archiveDir).filter((f) => f.endsWith('.md')).map((f) => {
   const file = path.join(archiveDir, f);
@@ -64,8 +62,7 @@ const docs = fs.existsSync(archiveDir) ? fs.readdirSync(archiveDir).filter((f) =
   if (!data.title) throw new Error(`archive/${f} has no title`);
   const slug = slugOf(data.title);
   const date = isoDate(data.date);
-  return { file, ...data, date, body: content, slug, url: archiveUrl(slug), archive: true, redirects: data.redirects || [], categories: [],
-    provisional: date && date.slice(0, 10) > rpPresent };
+  return { file, ...data, date, body: content, slug, url: archiveUrl(slug), archive: true, redirects: data.redirects || [], categories: [] };
 }) : [];
 
 // title / redirect lookup
@@ -84,7 +81,6 @@ const uploadUrl = `https://github.com/${REPO}/upload/main/content/images`;
 const editUrl = (file) => `https://github.com/${REPO}/edit/main/content/articles/${encodeURIComponent(path.basename(file))}`;
 const imageRequests = []; // every image an article asks for, found or not
 const R = createRenderer({
-  rpPresent,
   BASE, REPO,
   findArticle: (t) => lookup.get(keyOf(t)) || null,
   imageExists: (f) => fs.existsSync(path.join(CONTENT, 'images', f)),
@@ -199,7 +195,6 @@ const docMetaRows = (d) => [
   ['Date', docDate(d.date)],
   ['Court', d.court], ['Author', d.author], ['Recipient', d.recipient],
   ['Citation', d.citation], ['Printed in', d.source], ['Reference', d.reference], ['Held by', d.held_by],
-  ['Transcribed by', d.transcribed_by],
 ].filter(([, v]) => v);
 for (const { d, html } of renderedDocs) {
   const cited = backlinks.get(d.url);
@@ -210,10 +205,9 @@ for (const { d, html } of renderedDocs) {
   <p class="doc-crumb" data-pagefind-ignore><a href="${BASE}archive/">The Archive</a> › ${esc(typeLabel(d.type))}</p>
   <h1 class="headword">${esc(d.display_title || d.title)}</h1>
   <p class="tagline">${d.summary ? inline(d.summary, d) : `A primary source held in the Archive of the ${SITE_NAME}.`}</p>
-  ${d.provisional ? `<div class="notice provisional" data-pagefind-ignore><strong>Provisional.</strong> This document is dated after ${esc(docDate(rpPresent))}, the present day of the roleplay, so it describes events not yet played. It may change when the story reaches them.</div>` : ''}
   <div class="doc-layout">
     <aside class="doc-card" data-pagefind-ignore>
-      <table>${docMetaRows(d).map(([k, v]) => `<tr><th scope="row">${k}</th><td>${inline(String(v), d)}</td></tr>`).join('')}</table>
+      <table>${docMetaRows(d).map(([k, v]) => `<tr><th scope="row">${k}</th><td>${inline(String(v), d)}</td></tr>`).join('')}${d.transcribed_by ? `<tr class="admin-row" data-pagefind-ignore><th scope="row">Transcribed by</th><td>${inline(String(d.transcribed_by), d)}</td></tr>` : ''}</table>
       <h2 class="doc-card-h">Cited by</h2>
       ${citedList.length ? `<ul>${citedList.map((p) => `<li><a href="${p.url}">${esc(p.title)}</a></li>`).join('')}</ul>` : '<p class="muted">Not yet cited by any article.</p>'}
     </aside>
@@ -226,7 +220,7 @@ for (const { d, html } of renderedDocs) {
       ${d.closing ? `<p class="doc-closing">${inline(d.closing, d)}</p>` : ''}
     </div>
   </div>
-  ${d.discord ? `<p class="lastmod" data-pagefind-ignore>Original transcription: <a href="${esc(d.discord)}" rel="noopener">Discord</a>.</p>` : ''}
+  ${d.discord ? `<p class="lastmod admin-only" data-pagefind-ignore>Original transcription: <a href="${esc(d.discord)}" rel="noopener">Discord</a>.</p>` : ''}
   <p class="lastmod" data-pagefind-ignore>This page was last edited on ${fmtDate(lastEdited(d.file))}.</p>
 </article>`;
   write(path.join(OUT, 'archive', d.slug, 'index.html'), page({ title: d.title, body, description: d.summary || `${typeLabel(d.type)}, ${docDate(d.date)}`, searchable: true, bodyClass: 'page-archive' }));
@@ -238,7 +232,7 @@ write(path.join(OUT, 'archive', 'index.html'), page({ title: 'The Archive', body
   <p class="tagline">Primary sources of the American Colonies and the Empire: Acts, proclamations, debates, judgments, letters and newspapers, transcribed in full.</p>
   <div class="article-body"><p>${docs.length} document${docs.length === 1 ? '' : 's'}. Articles cite these documents in their footnotes, and each document lists the articles that cite it.</p>
   ${[...byType.entries()].map(([t, list]) => `<h2>${esc(typeLabel(t))}s</h2><table class="wikitable archive-list"><thead><tr><th>Date</th><th>Document</th><th>Cited by</th></tr></thead><tbody>
-  ${list.map((d) => `<tr><td>${esc(docDate(d.date))}</td><td><a href="${d.url}"><i>${esc(d.title)}</i></a>${d.citation ? `<br><small>${esc(d.citation)}</small>` : ''}${d.provisional ? ' <span class="badge">provisional</span>' : ''}</td><td>${(backlinks.get(d.url) || new Map()).size}</td></tr>`).join('')}
+  ${list.map((d) => `<tr><td>${esc(docDate(d.date))}</td><td><a href="${d.url}"><i>${esc(d.title)}</i></a>${d.citation ? `<br><small>${esc(d.citation)}</small>` : ''}</td><td>${(backlinks.get(d.url) || new Map()).size}</td></tr>`).join('')}
   </tbody></table>`).join('')}
   </div></article>` }));
 

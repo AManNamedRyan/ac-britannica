@@ -321,7 +321,8 @@ html.admin .edit-top { display: flex !important; }
 /* ---------- the Archive ---------- */
 :root { --paper: #f7f2e6; --paper-edge: #e4dac4; --paper-ink: #24201a; }
 .doc-crumb { font: 600 .85rem var(--sans); color: var(--muted); margin: 0 0 .3rem; }
-.notice.provisional { border-left-color: var(--link-new); }
+tr.admin-row { display: none; }
+html.admin tr.admin-row { display: table-row; }
 .doc-layout { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 2rem; align-items: start; margin-top: 1.2rem; }
 .doc-card { order: 2; position: sticky; top: 1rem; border: 1px solid var(--rule); border-top: 3px solid var(--binding); background: var(--panel); padding: .7rem .8rem; font: 400 .84rem/1.45 var(--sans); }
 .doc-card table { width: 100%; border-collapse: collapse; }

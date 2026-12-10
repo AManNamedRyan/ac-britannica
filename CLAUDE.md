@@ -36,7 +36,6 @@ Values accept Markdown, `[[links]]` and `<br>`.
 - `[[Title]]`, `[[Title|label]]`, `[[Title#Section|label]]`. A link to an article that doesn't exist yet turns red and is listed on `/special/wanted/`.
 - Footnotes: inline `text^[Source.]` (what the editor's Footnote button inserts) or `text[^key]` … `[^key]: Source.` They are gathered where `{{reflist}}` appears.
 - Templates on their own line: `{{main|A|B}}`, `{{see also|A}}`, `{{further|A}}`, `{{hatnote|text}}`, `{{drafting}}` or `{{drafting|what the section will cover}}`, `{{image|file.png|caption|right/left/center}}`, `{{quote|text|attribution}}`, `{{clear}}`.
-- `{{provisional}}` on its own line marks where an article passes the roleplay's present day (`rp_present` in `content/site.yml`); everything after it is provisional.
 - Inline templates: `{{cn}}` (citation needed), `{{lang|la|E pluribus unum}}`.
 
 ### Images and image requests
@@ -54,7 +53,7 @@ Values accept Markdown, `[[links]]` and `<br>`.
   - `title`, `type` (one of `court-report`, `act`, `proclamation`, `debate`, `letter`, `newspaper`, `treaty`, `declaration`, `speech`, `diary`, `pamphlet`, `book`, `order`, `other`) and `date` (quoted, `"1794"` or `"1794-02-04"`)
   - optional: `court`, `author`, `recipient`, `citation`, `source`, `reference`, `held_by`, `transcribed_by`, `discord` (link to the original post), `summary`, `heading` (a list of small-caps lines above the title, e.g. a regnal year), `doc_title` and `closing` (e.g. "Le Roy le veult.")
 - Link to a document with `[[Archive:Title]]`. Cite it in a footnote with `{{cite doc|Title|p. 3|quote=…}}`, which prints a period-style citation for its type and links to it. Every document lists the articles that cite it under "Cited by".
-- `content/site.yml` sets `rp_present`, the roleplay's current date. Documents dated after it are marked **provisional**. Update `rp_present` at every RP sync.
+- **No fourth-wall breaks on the public site.** Nothing a reader sees says the RP, Claude, AI, Discord or that events are "provisional". Content set after the RP's present day is written as plain history and revised as the story reaches it. Behind-the-scenes notes (`transcribed_by`, `made_with`) show only with editor tools on.
 - Transcribe faithfully. Correct only obvious typing slips, and keep period spelling.
 
 ## House style
