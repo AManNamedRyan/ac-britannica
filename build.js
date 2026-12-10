@@ -84,6 +84,7 @@ const uploadUrl = `https://github.com/${REPO}/upload/main/content/images`;
 const editUrl = (file) => `https://github.com/${REPO}/edit/main/content/articles/${encodeURIComponent(path.basename(file))}`;
 const imageRequests = []; // every image an article asks for, found or not
 const R = createRenderer({
+  rpPresent,
   BASE, REPO,
   findArticle: (t) => lookup.get(keyOf(t)) || null,
   imageExists: (f) => fs.existsSync(path.join(CONTENT, 'images', f)),
