@@ -221,7 +221,7 @@ for (const { d, html } of renderedDocs) {
       ${heading ? `<div class="doc-heading">${heading}</div>` : ''}
       <h2 class="doc-title">${inline(d.doc_title || d.title, d)}</h2>
       ${d.citation && d.type === 'court-report' ? `<p class="doc-citation">${esc(d.citation)}</p>` : ''}
-      <div class="article-body doc-body">${html}</div>
+      <div class="article-body doc-body">${html.replace(/<p>(<strong>[\s\S]*?<\/strong>)<\/p>/g, (m, inner) => /<\/strong>[\s\S]*<strong>/.test(inner) ? m : `<p class="doc-head">${inner}</p>`)}</div>
       ${d.closing ? `<p class="doc-closing">${inline(d.closing, d)}</p>` : ''}
     </div>
   </div>

@@ -347,11 +347,11 @@ html.admin .edit-top { display: flex !important; }
 .doc-body { text-align: justify; hyphens: auto; }
 .doc-body p { margin: 0; }
 .doc-body p + p { text-indent: 1.6em; }
-.doc-body > p:first-child:not(:has(> strong:only-child))::first-letter,
-.doc-body > p:first-child:has(> strong:only-child) + p::first-letter { float: left; font: 400 3.4em/.82 var(--display); padding: .06em .08em 0 0; }
+.doc-body > p:first-child:not(.doc-head)::first-letter,
+.doc-body > p.doc-head:first-child + p::first-letter { float: left; font: 400 3.4em/.82 var(--display); padding: .06em .08em 0 0; }
 /* a paragraph that is only a bold line (e.g. "BY THE COURT") reads as a centred heading */
-.doc-body p:has(> strong:only-child) { text-align: center; text-indent: 0; margin: .4rem 0 .5rem; }
-.doc-body p:has(> strong:only-child) + p { text-indent: 0; }
+.doc-body p.doc-head { text-align: center; text-indent: 0; margin: .4rem 0 .5rem; }
+.doc-body p.doc-head + p { text-indent: 0; }
 .doc-body ol, .doc-body ul { margin: .5rem 0 .6rem; }
 .doc-body h2, .doc-body h3 { font: 400 1.05rem var(--caslon); font-variant: small-caps; letter-spacing: .05em; text-align: center; border: 0; margin: 1.4rem 0 .5rem; }
 .doc-body strong { font-weight: 400; font-variant: small-caps; letter-spacing: .03em; }
