@@ -314,9 +314,9 @@ for (const f of imageFiles) {
   const uses = imageRequests.filter((r) => r.exists && r.file === f);
   const usedIn = [...new Map(uses.map((r) => [r.from.url || urlOf(r.from.slug), r.from])).entries()];
   const desc = meta.description || (uses.find((r) => r.caption) || {}).caption || '';
-  mediaData[f] = { description: desc ? inline(desc) : '', author: meta.author ? inline(meta.author) : '', licence: meta.licence ? inline(meta.licence) : '',
+  mediaData[f] = { description: desc ? inline(desc) : '', author: (meta.artist || meta.author) ? inline(meta.artist || meta.author) : '', licence: meta.licence ? inline(meta.licence) : '',
     w: dim && dim.w, h: dim && dim.h, size: fmtBytes(buf.length), url: fileUrl(f) };
-  const rows = [['Description', desc], ['Date', meta.date], ['Author', meta.author], ['Source', meta.source], ['Licence', meta.licence]]
+  const rows = [['Title', meta.title && `*${meta.title}*`], ['Artist', meta.artist], ['Description', desc], ['Date', meta.date], ['Medium', meta.medium], ['Current location', meta.location], ['Author', meta.author], ['Source', meta.source], ['Licence', meta.licence]]
     .filter(([, v]) => v).map(([k, v]) => `<tr><th scope="row">${k}</th><td>${inline(String(v))}</td></tr>`).join('');
   write(path.join(OUT, 'file', f, 'index.html'), page({ title: `File:${f}`, description: desc ? desc.replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1') : f,
     body: `<article class="article file-page"><h1 class="headword">File:${esc(f)}</h1>
@@ -326,7 +326,8 @@ for (const f of imageFiles) {
   ${rows ? `<table class="wikitable file-info"><tbody>${rows}</tbody></table>` : '<p class="muted">No description has been added for this file yet.</p>'}
   <h2>File usage</h2>
   ${usedIn.length ? `<p>The following pages use this file:</p><ul>${usedIn.map(([u, pg]) => `<li><a href="${u}">${esc(pg.title)}</a></li>`).join('')}</ul>` : '<p>No pages use this file.</p>'}
-  <p class="admin-only muted" data-pagefind-ignore>Add or change this file's description, author, source and licence in <code>content/images.yml</code>.</p>
+  ${meta.made_with ? `<p class="admin-only notice" data-pagefind-ignore><b>Behind the scenes:</b> ${inline(meta.made_with)}</p>` : ''}
+  <p class="admin-only muted" data-pagefind-ignore>Add or change this file's details in <code>content/images.yml</code>.</p>
   </article>` }));
 }
 write(path.join(OUT, 'data', 'media.json'), JSON.stringify(mediaData));

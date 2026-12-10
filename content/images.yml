@@ -1,6 +1,12 @@
 # Details shown on each image's file page (/file/<name>/) and in the media viewer.
 # Every field is optional. Values accept Markdown and [[links]].
-# description: what the picture shows · date · author · source · licence
+#
+# Paintings and illustrations are credited IN-UNIVERSE, like Wikipedia's artwork pages:
+#   title, artist, date, medium, location (where the work hangs today), description.
+#   The artist is the real (long-dead) painter of the real-world counterpart, or an
+#   institution when there is no obvious painter. Never credit a living artist.
+#   made_with: the real, behind-the-scenes origin. Shown only with editor tools on.
+# Flags, arms, maps and other non-art files use: description, date, author, source, licence.
 
 ac-flag.png:
   description: Flag of the [[American Colonies]]
@@ -21,21 +27,36 @@ ac-orthographic.png:
   licence: Map data in the public domain
 
 franklin-convention-1787.jpg:
-  description: Benjamin Franklin reading a draft preamble to the [[Constitutional Convention (1787)|Constitutional Convention]], 26 May 1787 (modern illustration)
-  author: AManNamedRyan
-  source: AI-generated illustration
+  title: Scene at the Constitutional Convention
+  artist: "[[Howard Chandler Christy]] (1873–1952)"
+  date: "1940"
+  medium: Oil on canvas
+  location: "[[Colonial Parliament Building]], Georgetown, D.V."
+  description: Benjamin Franklin reading a draft preamble to the [[Constitutional Convention (1787)|Constitutional Convention]] on 26 May 1787, with Sir Ryan R. Sawyer presiding
+  made_with: AI-generated illustration by AManNamedRyan; the real counterpart is Christy's *Scene at the Signing of the Constitution of the United States* (1940).
 
 cahokia-c1150.jpg:
-  description: Reconstruction of [[Cahokia]] at its height, about 1150 (modern illustration)
-  author: AManNamedRyan
-  source: AI-generated illustration
+  title: Cahokia, about 1150
+  artist: Cahokia Mounds Colonial Historic Site
+  medium: Painting
+  location: Interpretive Centre, Cahokia Mounds Colonial Historic Site, Illinoishire
+  description: Reconstruction of [[Cahokia]] at its height, about 1150, with Monks Mound at the centre
+  made_with: AI-generated illustration by AManNamedRyan; the real counterparts are the reconstruction paintings at the Cahokia Mounds State Historic Site.
 
 james-fort-1614.jpg:
-  description: James Fort at [[Jamestown, Virginia|Jamestown]] as it may have appeared about 1614 (modern illustration)
-  author: AManNamedRyan
-  source: AI-generated illustration
+  title: James Fort, about 1614
+  artist: "[[Sidney E. King]] (1906–2002)"
+  date: "1957"
+  medium: Oil on board
+  location: Jamestown Colonial Historical Park, Virginia
+  description: James Fort at [[Jamestown, Virginia|Jamestown]] as it may have appeared about 1614, painted for the 350th anniversary of the settlement
+  made_with: AI-generated illustration by AManNamedRyan; the real counterparts are Sidney King's Jamestown reconstructions for the 1957 Jamestown Festival.
 
 surrender-yorktown-1783.jpg:
-  description: The surrender of General George Washington at Yorktown, 15 September 1783 (modern illustration)
-  author: AManNamedRyan
-  source: AI-generated illustration
+  title: The Surrender of General Washington
+  artist: "[[John Trumbull]] (1756–1843)"
+  date: "1820"
+  medium: Oil on canvas
+  location: Rotunda of the [[Colonial Parliament Building]], Georgetown, D.V.
+  description: General George Washington surrendering his sword to Lord Cornwallis at Yorktown, 15 September 1783
+  made_with: AI-generated illustration; the real counterpart is Trumbull's *Surrender of Lord Cornwallis* (1820), in the US Capitol Rotunda.
