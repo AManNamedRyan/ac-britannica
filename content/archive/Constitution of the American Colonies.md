@@ -3,7 +3,7 @@ title: Constitution of the American Colonies
 type: other
 date: "1787-09-17"
 summary: The frame of government of the British Colonies of America, agreed by the Constitutional Convention at Philadelphia under the presidency of Sir Ryan R. Sawyer and in force from 1789.
-reference: "Done in Convention at Philadelphia, 17 September 1787. Ratified by the ninth colony in 1788; the government under it was inaugurated in 1789."
+reference: "Done in Convention at Philadelphia, 17 September 1787. Ratified by the ninth colony in 1788; the government under it was established in 1789."
 redirects: [Constitution of the British Colonies of America, Constitution of 1787]
 transcribed_by: AManNamedRyan (literal print, 2025 edition)
 doc_title: The Constitution of the British Colonies of America
