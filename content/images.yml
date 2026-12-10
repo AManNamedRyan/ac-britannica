@@ -140,3 +140,30 @@ lords-proprietor-1850.jpg:
   location: Library of Parliament, Georgetown, D.V.
   description: Henry Clay presenting the Compromise of 1850 in the old chamber of the Lords Proprietor (in use until 1859), crowded with members of both Houses, with Daniel Webster beside him on the Whig benches and John C. Calhoun opposite
   made_with: AI-generated illustration; the real counterpart is Whitechurch's engraving *The United States Senate, A.D. 1850* after Rothermel (1855).
+
+gettysburg-thulstrup.jpg:
+  title: Battle of Gettysburg
+  artist: "After [[Thure de Thulstrup]] (1848–1930)"
+  date: "1887"
+  medium: Chromolithograph
+  location: Library of Parliament, Georgetown, D.V.
+  description: The repulse of the Confederate assault on Cemetery Ridge on the third day of the Battle of Gettysburg, 3 July 1863
+  made_with: AI-generated illustration; the real counterpart is the chromolithograph *Battle of Gettysburg* after Thure de Thulstrup (Prang & Co., 1887), with the Union troops redrawn in British-style uniforms.
+
+rain-thompson-16-gardner-1863.jpg:
+  title: Rain M. Thompson (16)
+  artist: "[[Alexander Gardner (photographer)|Alexander Gardner]] (1821–1882)"
+  date: "8 November 1863"
+  medium: Albumen print
+  location: National Portrait Gallery, Georgetown, D.V.
+  description: Studio portrait of Governor-General Rain M. Thompson (16), taken in Gardner's gallery in Georgetown eleven days before the Gettysburg Address
+  made_with: AI-generated illustration; the real counterpart is Gardner's photograph of Abraham Lincoln of 8 November 1863.
+
+last-spike-hill.jpg:
+  title: The Last Spike
+  artist: "[[Thomas Hill]] (1829–1908)"
+  date: "1881"
+  medium: Oil on canvas
+  location: California Colonial Railway Museum, Sacramento
+  description: The ceremony completing the Imperial Pacific Railway at Promontory Summit, Utah Territory, on 10 May 1866
+  made_with: AI-generated illustration; the real counterpart is Hill's *The Last Spike* (1881), California State Railroad Museum, showing the completion of the first transcontinental railroad on 10 May 1869.
