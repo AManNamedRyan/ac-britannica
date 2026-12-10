@@ -39,6 +39,7 @@ Values accept Markdown, `[[links]]` and `<br>`.
 - Inline templates: `{{cn}}` (citation needed), `{{lang|la|E pluribus unum}}`.
 
 ### Images and image requests
+- **How many:** scale with length, about one image per 700–900 words, alternating right and left (most History sections get 2–3).
 - When an article needs a picture Ryan doesn't have, add a request: `{{image request|file=short-name.jpg|side=right|aspect=4:3 landscape|caption=…|prompt=…}}`. Use `note=` in place of `prompt=` when AI is the wrong tool, such as real maps, real flags, or his existing artwork. Infobox images take `prompt:`, `aspect:` and `note:` keys the same way, plus `border: true` for a thin frame (use it for flags; leave it off for coats of arms and other transparent art).
 - Prompts must be detailed and ready to paste: medium and period style, setting, figures, costume, lighting, palette and aspect, plus explicit exclusions (no text, no modern objects, no stars-and-stripes). Avoid real flags drawn by AI. Never ask for the likeness of a real living person.
 - A request becomes the real image automatically once a file with that name exists in `content/images/`. Every request is listed at `/special/images/`.
