@@ -1,0 +1,32 @@
+---
+title: Loyal in Thought as Well as in Action
+type: speech
+date: "1914-08-19"
+author: Ryan R. Sawyer (28)
+recipient: the People of the American Colonies
+summary: Governor-General Ryan R. Sawyer (28)'s appeal to the people of the American Colonies, issued a fortnight after the Dominion entered the First World War with the rest of the Empire. Addressing a people "drawn from many nations", many of them of German and Irish descent, it warned against divided sympathies and the nursing of old quarrels, promised that no subject would be molested for his origin who kept faith with the Crown, and asked British subjects in America to be "loyal in fact as well as in name" and "loyal in thought as well as in action".
+source: "Sessional Papers of the Parliament of the American Colonies, 63rd Parliament, 2nd Session, No. 566 (Georgetown: King's Printer, 1914), pp. 3–4"
+reference: "Given to the press at the Governor's Palace on the evening of 18 August 1914 for the morning papers, and presented on 19 August to both Houses of Parliament, which ordered it to be printed. The title by which it is generally known is taken from its fifth paragraph."
+redirects: [Loyal in thought as well as in action, Appeal for Loyalty (1914), Sawyer's appeal for loyalty, Message of 19 August 1914, Appeal to the People of the American Colonies]
+transcribed_by: Claude, adapted (and inverted) from Woodrow Wilson's appeal for neutrality of 19 August 1914 (Senate Document No. 566, 63rd Congress, 2nd Session), keeping its paragraphs, sentences and rhythm; the sentences naming German- and Irish-descended subjects, and the pledge against molesting them, are added
+heading:
+  - An Appeal by His Excellency the Governor-General to the People of the American Colonies, requesting their Assistance in maintaining the Unity of the Dominion during the present War
+doc_title: To the People of the American Colonies
+closing: "RYAN R. SAWYER. Governor's Palace, 19th August 1914."
+---
+
+**My Fellow-Subjects:**
+
+I suppose that every thoughtful man in America has asked himself, during these last troubled weeks, what the war into which the Empire has been forced may require of the Dominion, and I take the liberty of addressing a few words to you in order to point out that, though it was not within our choice whether we should be at war, it is entirely within our own choice in what temper we shall bear it, and to urge very earnestly upon you the sort of speech and conduct which will best safeguard the Dominion against division and disaster.
+
+The effect of the war upon the American Colonies will depend upon what British subjects in America say and do. Every man who really loves America will act and speak in the true spirit of loyalty, which is the spirit of steadfastness and fairness and good faith to the Crown and to one another. The spirit of the Dominion in this critical matter will be determined largely by what individuals and society and those gathered in public meetings do and say, upon what newspapers and magazines contain, upon what ministers utter in their pulpits, and men proclaim as their opinions on the street.
+
+The people of the American Colonies are drawn from many nations, and not a few of them from the nations with which His Majesty is now at war. It is natural and inevitable that there should be the utmost variety of memory and affection among them with regard to the issues and circumstances of the conflict. Many of our people, or their fathers, came to these shores from Germany and from the lands of the Austrian Crown, and have kinsmen to-day in the armies that are arrayed against the King; many more came from Ireland, and brought with them the memory of old wrongs and a hope of Irish self-government which is not yet fulfilled. It will be easy to excite passion and difficult to allay it. Those responsible for exciting it will assume a heavy responsibility, responsibility for no less a thing than that the people of the Dominion, whose love of their country and whose loyalty to its Crown should unite them as British subjects all, bound in honour and affection to think first of her and her cause, may be divided in camps of hostile opinion, hot against each other, at war among themselves in impulse and opinion while their sons go to war abroad in deed.
+
+Such divisions among us would be fatal to our peace of mind and might seriously stand in the way of the proper performance of our duty as the eldest of His Majesty's Dominions, the one people in America bound to bear its full part of the burden of the Empire, not as a reluctant debtor, but as a partner and a kinsman.
+
+I venture, therefore, my fellow-subjects, to speak a solemn word of warning to you against that deepest, most subtle, most essential breach of loyalty which may spring out of divided sympathies, out of passionately taking the part of the King's enemies, or out of nursing old quarrels in a new and dangerous hour. The American Colonies must be loyal in fact as well as in name during these days that are to try the faith of the Empire. We must be loyal in thought as well as in action, must put a curb upon our sentiments as well as upon every word and transaction that might be construed as aid or comfort to the enemies of the King. No man's allegiance is the less because his name or his birth is of another land. The Dominion asks of the German and of the Irishman among us nothing that it does not ask of the son of the oldest loyalist house, and it will suffer no man to be molested for his origin who keeps faith with the Crown.
+
+My thought is of America and of the Empire. I am speaking, I feel sure, the earnest wish and purpose of every thoughtful British subject in America that this great Dominion of ours, which is, of course, the first in our thoughts and in our hearts, should show herself in this time of peculiar trial a Dominion fit beyond others to exhibit the fine poise of undisturbed judgment, the dignity of self-control, the efficiency of resolute action; a Dominion that neither wavers in her allegiance nor is disturbed in her own counsels, and which keeps herself fit and free to do what is honourable and steadfast and truly serviceable to the Empire and to the peace of the world which must follow upon victory.
+
+Shall we not resolve to put upon ourselves the restraints which will bring to our people the unity, and to the Empire the strength, which we covet for them?

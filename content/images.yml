@@ -221,3 +221,53 @@ imperial-cruise-sydney-1908.jpg:
   location: State Library of New South Wales, Sydney
   description: The sixteen battleships of the Imperial Cruise entering Port Jackson, watched by crowds on the foreshore
   made_with: AI-generated illustration; the real counterpart is the photographs of the US Great White Fleet arriving in Sydney on 20 August 1908.
+
+first-contingent-convoy-1914.jpg:
+  title: The First Contingent Sails
+  artist: "[[Frederick Sproston Challener|F. S. Challener]] (1869–1959)"
+  date: "1915"
+  medium: Oil on canvas
+  location: Smithsonian Institution (American War Records Collection), Georgetown, D.V.
+  description: The convoy carrying the first divisions of the American Expeditionary Force out of New York harbour in September 1914
+  made_with: AI-generated illustration; the real counterpart is Challener's *Canada's Grand Armada, 1914* (1919), showing the first Canadian contingent sailing from Gaspé.
+
+montauban-1916-harvey-dunn.jpg:
+  title: Montauban, 1 July 1916
+  artist: "[[Harvey Dunn]] (1884–1952)"
+  date: "1919"
+  medium: Oil on canvas
+  location: Smithsonian Institution (American War Records Collection), Georgetown, D.V.
+  description: Colonial infantry of the First American Army advancing up the ridge at Montauban on the first day of the Battle of the Somme
+  made_with: AI-generated illustration in the style of Harvey Dunn's paintings as an official AEF artist (1918–19).
+
+versailles-signing-1918-orpen.jpg:
+  title: The Signing of Peace in the Hall of Mirrors, Versailles, 28 June 1918
+  artist: "[[William Orpen]] (1878–1931)"
+  date: "1919"
+  medium: Oil on canvas
+  location: Imperial War Museum, London
+  description: The signing of the Treaty of Versailles, with the Governor-General of the American Colonies, Ryan R. Sawyer (28), seated with the British Empire Delegation
+  made_with: AI-generated illustration; the real counterpart is Orpen's *The Signing of Peace in the Hall of Mirrors, Versailles, 28th June 1919* (1919), with Woodrow Wilson standing in for Ryan R. Sawyer (28).
+
+unknown-soldier-arlington-1920.jpg:
+  title: The Burial of the Unknown Soldier, Arlington, 23 November 1920
+  artist: "[[Frank O. Salisbury]] (1874–1962)"
+  date: "1921"
+  medium: Oil on canvas
+  location: Colonial Parliament Building, Georgetown, D.V.
+  description: The burial of an unknown colonial soldier of the First World War at Arlington on the third anniversary of the Armistice
+  made_with: AI-generated illustration; the real counterpart is Salisbury's *The Burial of the Unknown Warrior, Westminster Abbey, 11th November 1920*.
+
+western-front-ac-1914-1917.png:
+  description: The Western Front, 1914–1917, showing the sectors held by the American Expeditionary Force (First Ypres, 1914; the Somme, 1 July 1916; the Lorraine–Argonne sector from 1917) and the Lorraine Offensive of September–October 1917
+  date: "2026"
+  author: Encyclopædia Britannica cartography
+  licence: Map data in the public domain
+  made_with: Drawn from Natural Earth 10m data with cartopy (`tools/map_western_front_1917.py`); front line, sectors and arrows hand-digitised and approximate.
+
+europe-after-versailles-1918.png:
+  description: Europe after the peace settlement of 1918, showing the German republic after the Treaty of Versailles, the restored Polish state, the federal Habsburg monarchy and the mandates in the former Ottoman Arab provinces
+  date: "2026"
+  author: Encyclopædia Britannica cartography
+  licence: Map data in the public domain
+  made_with: Built from modern Natural Earth admin-0/admin-1 polygons with hand-drawn historical lines (`tools/map_europe_1918.py`); boundaries approximate (see mapwork/ww1/captions.md).
