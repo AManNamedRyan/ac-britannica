@@ -266,7 +266,7 @@ const missing = imageRequests.filter((r) => !r.exists);
 const added = imageRequests.filter((r) => r.exists);
 const reqRow = (r) => `<tr><td><code>${esc(r.file)}</code>${r.aspect ? `<br><span class="aspect">${esc(r.aspect)}</span>` : ''}</td>
   <td><a href="${urlOf(r.from.slug)}">${esc(r.from.title)}</a>${r.caption ? `<br><small>${inline(r.caption)}</small>` : ''}</td>
-  <td>${r.prompt ? `<p class="prompt">${esc(r.prompt)}</p><button type="button" class="copy" data-copy="${esc(r.prompt)}">Copy prompt</button>` : `<span class="muted">${esc(r.note || 'Your own artwork (no prompt)')}</span>`}</td></tr>`;
+  <td>${r.prompt ? `<p class="prompt">${esc(r.prompt)}</p><button type="button" class="copy" data-copy="${esc(r.prompt)}">Copy prompt</button>` : `<span class="muted">${esc(r.note || 'Your own artwork (no prompt)')}</span>`}${r.ref && r.ref.length ? `<p class="refs"><b>Attach as reference:</b> ${r.ref.map((x) => `<a href="${BASE}images/${encodeURI(x)}" target="_blank" rel="noopener" download>${esc(x)}</a>`).join(', ')}</p>` : ''}</td></tr>`;
 write(path.join(OUT, 'special', 'images', 'index.html'), page({ title: 'Image requests',
   body: `<article class="article"><h1 class="headword">Image requests</h1>
   <p>Images the articles are waiting for. Generate or find each one, save it with <b>exactly</b> the file name shown, and <a href="${uploadUrl}" target="_blank" rel="noopener">upload it to the images folder</a>. It appears in its article on the next publish, about a minute later.</p>
@@ -390,6 +390,7 @@ write(path.join(OUT, 'special', 'admin', 'index.html'), page({ title: 'Editor to
   <tr><td><code>{{main|Article}}</code></td><td>"Main article:" line under a heading</td></tr>
   <tr><td><code>{{image|file.jpg|Caption|left}}</code></td><td>A picture (right, left or center)</td></tr>
   <tr><td><code>{{image request|file=name.jpg|caption=…|aspect=4:3|prompt=…}}</code></td><td>A placeholder with an AI prompt</td></tr>
+  <tr><td><code>ref=ac-flag.png</code></td><td>Optional: reference images (comma-separated, from the images folder) to attach to the image generator, e.g. a real flag</td></tr>
   <tr><td><code>{{cn}}</code></td><td>[citation needed]</td></tr>
   </tbody></table>
   <p>Infobox fields are the lines between the <code>---</code> markers at the top of the file. Keep the spacing at the start of each line exactly as it is, because the indentation matters there.</p>

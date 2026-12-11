@@ -228,6 +228,8 @@ html.admin .img-missing > span { text-align: center; }
 .img-request code, .requests code { font-size: .78rem; background: var(--page); padding: 0 .2rem; word-break: break-all; }
 .img-request .prompt { margin: .35rem 0; max-height: 9rem; overflow: auto; color: var(--muted); }
 .img-request a { margin-left: .6rem; }
+.img-request .refs, .requests .refs { margin: .3rem 0; }
+.img-request .refs a { margin-left: 0; }
 .aspect { font: 600 .72rem var(--sans); color: var(--gilt-ink); }
 .muted { color: var(--muted); }
 button.copy, .btn {
