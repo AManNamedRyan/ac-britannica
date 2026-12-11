@@ -271,3 +271,39 @@ europe-after-versailles-1918.png:
   author: Encyclopædia Britannica cartography
   licence: Map data in the public domain
   made_with: Built from modern Natural Earth admin-0/admin-1 polygons with hand-drawn historical lines (`tools/map_europe_1918.py`); boundaries approximate (see mapwork/ww1/captions.md).
+
+troopships-new-york-1914-bain.jpg:
+  title: Troopships leaving New York, September 1914
+  artist: Bain News Service ([[George Grantham Bain]], 1865–1944)
+  date: September 1914
+  medium: Glass-plate negative
+  location: Bain News Service collection
+  description: Crowds on the North River piers watching troopships carrying the first contingent of the American Expeditionary Force leave New York
+  made_with: AI-generated illustration in the style of the Bain News Service's First World War press photographs.
+
+somme-montauban-1916-brooks.jpg:
+  title: Infantry moving forward near Montauban, 1 July 1916
+  artist: "[[Ernest Brooks (photographer)|Ernest Brooks]] (1876–1957), official photographer"
+  date: 1 July 1916
+  medium: Gelatin silver print
+  location: Imperial War Museum, London
+  description: Colonial infantry of the First American Army advancing towards Montauban on the first day of the Battle of the Somme
+  made_with: AI-generated illustration in the style of Ernest Brooks's official Somme photographs (1916).
+
+versailles-signing-1918-underwood.jpg:
+  title: The signing of the Treaty of Versailles, 28 June 1918
+  artist: Underwood & Underwood
+  date: 28 June 1918
+  medium: Gelatin silver print
+  location: Underwood & Underwood archive
+  description: The Allied delegates in the Hall of Mirrors at the signing of the Treaty of Versailles
+  made_with: AI-generated illustration; the real counterpart is the press photographs of the signing on 28 June 1919.
+
+unknown-soldier-arlington-1920-harris-ewing.jpg:
+  title: The Unknown Soldier arriving at Arlington, 23 November 1920
+  artist: Harris & Ewing (George W. Harris, 1872–1964, and Martha Ewing)
+  date: 23 November 1920
+  medium: Glass-plate negative
+  location: Harris & Ewing collection, Georgetown, D.V.
+  description: The gun carriage bearing the Unknown Soldier arriving at Arlington on the third anniversary of the Armistice
+  made_with: AI-generated illustration in the style of Harris & Ewing's Washington news photographs; the real counterpart is the burial of the US Unknown Soldier on 11 November 1921.
