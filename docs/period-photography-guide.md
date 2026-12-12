@@ -4,11 +4,13 @@ A working guide for writing image-generator prompts (ChatGPT image generation, G
 
 The main failure we are fighting: generators make a crisp, evenly lit, perfectly focused modern picture, tint it brown, give the sky dramatic texture, show detailed foliage and add digital-looking grain. Every period process got almost all of those things wrong in its own way, and those failures are what make a picture read as real.
 
+> **House rule (Ryan, 11 Dec 2026): no borders.** Every prompt asks for the picture itself only, cropped to the image area and filling the frame edge to edge: no border, no card mount, no paper margin, no rounded corners, no plate edges, no mask, tape or case. Age and damage happen *inside* the image (fading, foxing, scratches, cracks, silvering, flaking emulsion), never as a frame around it. Wherever this guide mentions mounts, margins, plate edges or cases, read it as describing the picture's character, not something to show. End every prompt with: "Show only the picture itself, cropped to the image area and filling the frame edge to edge: no border, no card mount, no paper margin, no rounded corners, no plate edges, no mask or tape around it."
+
 ---
 
 ## 1. The five things that matter most
 
-1. **Describe the object, not a style.** "An archive scan of a faded 1862 albumen print mounted on card" works. "Vintage sepia photo, 1862 style" produces the filter look.
+1. **Describe the object, not a style.** "An archive scan of a faded 1862 albumen print" works. "Vintage sepia photo, 1862 style" produces the filter look.
 2. **Get the colour sensitivity right.** Before about 1925, almost every photograph was made on material that saw only blue (and, after the 1880s, green) light. Skies come out blank white, reds and greens come out dark, and blues come out pale. Say so explicitly, in positive words: "flat, featureless white sky", "dark, near-black foliage".
 3. **Ask for the failures.** Long exposures (blur, ghosts, empty streets), soft lens corners, vignetting, blocked shadows, blown highlights, uneven exposure and low contrast. Generators will not add them unless asked.
 4. **Ask for the damage the object really has.** Each material ages in its own way: albumen yellows and cracks, glass negatives chip and flake, gelatin silvers out, and press prints are retouched and pinned. Name the specific damage.
@@ -391,10 +393,10 @@ ChatGPT's image tool offers only square, 3:2 and 2:3. Gemini also offers 3:4, 4:
 ## 9. Reusable prompt skeletons (one per era)
 
 **Daguerreotype (1840s–50s)**
-> A museum scan of a [sixth-plate] daguerreotype from [year] in its open leather case with a stamped brass mat: [subject], posed stiffly and frontally, unsmiling, laterally reversed, hands slightly blurred. Mirror-bright silver plate, grey-white image, iridescent blue-and-rose tarnish halo from the mat edge, fine wipe scratches, white spots, soft edges. Not restored, not sharpened, not colourised. No legible text, no modern objects.
+> A museum scan of a [sixth-plate] daguerreotype from [year]: [subject], posed stiffly and frontally, unsmiling, laterally reversed, hands slightly blurred. Mirror-bright silver plate, grey-white image, iridescent blue-and-rose tarnish halo from the mat edge, fine wipe scratches, white spots, soft edges. Not restored, not sharpened, not colourised. No legible text, no modern objects.
 
 **Albumen print from wet collodion (1855–1890)**
-> An archive scan of a faded [year] albumen print, [about 8 by 10 inches / one half of a stereograph], on a cream card mount whose edge shows: [subject]. Tripod at chest height, frontal, everything still; anything that moved is blurred or ghosted. Flat featureless pale sky with no clouds; foliage near-black; reds dark; whites bleached; shadows blocked; soft vignetted corners. Warm brown faded to yellow-ochre, yellowed highlights, foxing, fine albumen crazing, a scuff. Low contrast, uneven. Not restored, not sharpened, not colourised, no modern film grain. No legible text, no modern objects.
+> An archive scan of a faded [year] albumen print, [about 8 by 10 inches / one half of a stereograph]: [subject]. Tripod at chest height, frontal, everything still; anything that moved is blurred or ghosted. Flat featureless pale sky with no clouds; foliage near-black; reds dark; whites bleached; shadows blocked; soft vignetted corners. Warm brown faded to yellow-ochre, yellowed highlights, foxing, fine albumen crazing, a scuff. Low contrast, uneven. Not restored, not sharpened, not colourised, no modern film grain. No legible text, no modern objects.
 
 **Platinum or early gelatin, dry plate (1880–1900)**
 > An archive scan of an [1893] [platinum / gelatin silver] print from a large dry-plate negative: [subject]. [Matte velvety neutral greys, no gloss / neutral grey-black]. Blank white sky, dark greens, ghosted moving figures, soft corners, long gentle midtones. Paper toned ivory, faint foxing. Not restored, not sharpened, not colourised. No legible text.
@@ -403,13 +405,13 @@ ChatGPT's image tool offers only square, 3:2 and 2:3. Gemini also offers 3:4, 4:
 > An archive scan of a [year] print from a 4×5 dry-plate negative taken by magnesium flash: [subject], lit by one harsh burst from beside the camera, chalky faces, deep black shadows behind, the room fading into darkness, flash-smoke haze, startled eyes. Low tonal range, soft focus, white dust spots. Not restored, not sharpened, not colourised. No legible text.
 
 **Glass plate negative, press agency (1900–1925)**
-> A high-resolution archive scan of a [5×7] glass plate negative, [month year], shown as a positive with the whole plate visible: ragged dark emulsion edges, a chipped corner, small illegible marks along one edge. [Subject.] Orthochromatic: blank white sky, reds near-black, khaki dark, blues pale. Cool neutral grey, slightly soft, motion blur on [moving things]. Emulsion flaking, a hairline crack, silvering from the edges, scratches, dust specks. Not restored, not sharpened, not sepia, not colourised. No legible text.
+> A high-resolution archive scan of a [5×7] glass plate negative, [month year], shown as a positive: [subject]. Orthochromatic: blank white sky, reds near-black, khaki dark, blues pale. Cool neutral grey, slightly soft, motion blur on [moving things]. Emulsion flaking, a hairline crack, silvering from the edges, scratches, dust specks. Not restored, not sharpened, not sepia, not colourised. No legible text.
 
 **Press print (1910–1930)**
-> An archive scan of a [year] glossy 8×10 gelatin silver press print, slightly curled, grease-pencil crop marks in the white margins, a pinhole, retouched with white gouache, black ink and airbrush: [subject]. White sky, dark masses of clothing, soft focus, uneven exposure [/ harsh flash fall-off]. Fine cracks in the gloss, silvering at the edges. Not restored, not sharpened, not colourised. No legible text, captions or stamps.
+> An archive scan of a [year] glossy 8×10 gelatin silver press print, slightly curled, retouched with white gouache, black ink and airbrush: [subject]. White sky, dark masses of clothing, soft focus, uneven exposure [/ harsh flash fall-off]. Fine cracks in the gloss, silvering at the edges. Not restored, not sharpened, not colourised. No legible text, captions or stamps.
 
 **Small official war print (1914–1918)**
-> An archive scan of a small official war photograph, a gelatin silver print about 4¼ by 3¼ inches with a white border, from a quarter-plate glass negative: [subject], small distant figures, unposed. Orthochromatic: blank white sky, smoke as grey smudges, khaki and olive drab dark grey. Slight camera shake, soft edges, flat underexposed tones. Silvering at the edges, a creased corner, spots. Not restored, not sharpened, not sepia, not colourised. No text, no gore.
+> An archive scan of a small official war photograph, a gelatin silver print about 4¼ by 3¼ inches, from a quarter-plate glass negative: [subject], small distant figures, unposed. Orthochromatic: blank white sky, smoke as grey smudges, khaki and olive drab dark grey. Slight camera shake, soft edges, flat underexposed tones. Silvering at the edges, a creased corner, spots. Not restored, not sharpened, not sepia, not colourised. No text, no gore.
 
 **Press flash and nitrate (1930–1950)**
 > An archive scan of a [year] 4×5 nitrate negative from a press Speed Graphic, flashbulb lit: [subject], hot shiny faces, hard shadow outlines on the wall behind, background falling to black, shallow focus. Panchromatic tones with natural skin and visible clouds. Nitrate decay: amber staining, wavy channelling lines, bronzed silvering at the edges. Not restored, not colourised. No legible text.
